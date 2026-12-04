@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LDR Story Drama — LDR स्टूडियो</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #151926;
+      --accent: #ff5722;
+      --accent2: #ffb300;
+      --text: #f5f7fa;
+      --muted: #9aa3b8;
+      --border: #262c40;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.5;
+    }
+    .app { max-width: 780px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #23162b, #151926);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    header h1 { font-size: 1.35rem; color: var(--accent2); }
+    header p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    .stage-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 12;
+      max-height: 440px;
+      background: #05060a;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.3s ease, transform 0.6s ease;
+    }
+    .stage.anim-zoom img { transform: scale(1.12); }
+    .stage.anim-pan img { transform: scale(1.08) translateX(-3%); }
+
+    .filter-none { filter: none; }
+    .filter-cinema { filter: contrast(1.18) saturate(1.25) sepia(0.12); }
+    .filter-vintage { filter: sepia(0.55) contrast(1.08) brightness(0.92); }
+    .filter-noir { filter: grayscale(1) contrast(1.35); }
+    .filter-neon { filter: saturate(1.6) contrast(1.15) hue-rotate(-12deg); }
+
+    .era-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--accent2);
+      border: 1px solid rgba(255, 179, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+    }
+    .overlay-text {
+      position: absolute;
+      bottom: 14px;
+      left: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.76);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      text-align: center;
+      border-left: 4px solid var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--accent2);
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    input[type="text"],
+    input[type="range"],
+    select,
+    textarea {
+      width: 100%;
+      background: #0d1019;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #22293d;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:active { opacity: 0.85; }
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>LDR Story Drama — LDR स्टूडियो</h1>
+      <p>फ़ोटो, आवाज़, उम्र (1–100 वर्ष), समय/युग (2050 तक) और ड्रामा संवाद के साथ कहानी तैयार करें।</p>
+    </header>
+
+    <div class="stage-box">
+      <div class="stage anim-zoom" id="stage">
+        <span class="era-badge" id="eraBadge">वर्तमान • उम्र: 25 वर्ष</span>
+        <img id="photoPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800' viewBox='0 0 600 800'><rect width='600' height='800' fill='%231b2030'/><text x='50%25' y='46%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffb300' font-size='34' font-family='sans-serif'>LDR Story Drama</text><text x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%239aa3b8' font-size='20' font-family='sans-serif'>नीचे से फ़ोटो चुनें</text></svg>" alt="LDR Story Preview" />
+        <div class="overlay-text" id="dialogueBox">यहाँ आपका ड्रामा संवाद और कहानी दिखेगी।</div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="playDramaBtn">ड्रामा प्ले करें</button>
+        <button type="button" class="secondary" id="recordBtn">आवाज़ रिकॉर्ड करें</button>
+        <button type="button" class="secondary" id="stopRecBtn" disabled>रिकॉर्डिंग रोकें</button>
+      </div>
+      <audio id="voicePlayer" controls style="width:100%; margin-top:10px; display:none;"></audio>
+      <div class="status" id="statusText">तैयार: फ़ोटो चुनें या संवाद लिखें।</div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>1. फ़ोटो और ड्रामा स्टाइल</h2>
+        <label for="photoInput">फ़ोटो चुनें (कैमरा या गैलरी)</label>
+        <input type="file" id="photoInput" accept="image/*" />
+
+        <label for="filterSelect">ड्रामा फ़िल्टर</label>
+        <select id="filterSelect">
+          <option value="filter-cinema">सिनेमा ड्रामा</option>
+          <option value="filter-none">सामान्य (Original)</option>
+          <option value="filter-vintage">विंटेज / क्लासिक</option>
+          <option value="filter-noir">ब्लैक &amp; व्हाइट ड्रामा</option>
+          <option value="filter-neon">नियॉन / मॉडर्न</option>
+        </select>
+
+        <label for="motionSelect">कैमरा मू
+          
