@@ -1,0 +1,8 @@
+{
+  "appId": "com.ldr.storydrama",
+  "appName": "LDR Story Drama",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
