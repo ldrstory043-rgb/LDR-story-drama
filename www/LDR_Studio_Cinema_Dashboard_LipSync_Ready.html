@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LDR Story Drama Production House</title>
+  <!-- Tailwind CSS लोड करना -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #273549;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* हेडर स्टाइल */
+    .header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 0 auto 16px auto;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .header h1 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* बटन स्टाइल्स */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-primary { background: var(--primary); }
+    .btn-success { background: var(--success); }
+    .btn-danger { background: var(--danger); }
+    .btn-outline { background: var(--card-light); border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 7px; }
+
+    /* मुख्य 2-कॉलम ग्रिड */
+    .container {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 940px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+
+    .panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .upload-box {
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(245, 158, 11, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .style-box {
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      margin-top: 12px;
+    }
+
+    .voice-box {
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(59, 130, 246, 0.07);
+      margin-top: 12px;
+    }
+
+    .effect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .effect-card {
+      background: #0b1220;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.85rem;
+      min-height: 46px;
+      transition: all 0.2s ease;
+    }
+
+    .effect-card:hover {
+      border-color: var(--accent);
+    }
+
+    .effect-card.active {
+      border: 2px solid #f59e0b;
+      background: #3b2a0b;
+      color: #fcd34d;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      margin-top: 8px;
+    }
+
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    /* रंग प्रीसेट और कलर पिकर */
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 2px solid #475569;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+      border-color: #ffffff;
+    }
+
+    input[type="color"] {
+      width: 34px;
+      height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #0f172a;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    /* सीन लिस्ट */
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .scene-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scene-item:hover {
+      border-color: #64748b;
+    }
+
+    .scene-item.active {
+      border-color: var(--accent);
+      background: #1c2436;
+    }
+
+    .scene-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .scene-item-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .scene-item-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* कैनवास प्रीव्यू */
+    .canvas-wrap {
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 260px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      display: block;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .status-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .save-badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 8px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    #propChoices .effect-card { min-height:44px; }
+    #propChoices .effect-card.selected { border-color:var(--accent); background:#78350f; }
+    #propChoices { grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); }
+
+    #filmDirectorPanel .actor-action { flex:1 1 auto; }
+    #filmDirectorPanel input[type="range"] { width:100%; accent-color:#f59e0b; }
+    #dramaCanvas { touch-action: none; cursor: crosshair; }
+
+
+    /* LDR CINEMA DASHBOARD UPGRADE — visual/navigation only; existing controls remain intact */
+    body { background: radial-gradient(circle at 15% 0%, #163c82 0, #08142e 38%, #050b1b 100%); padding:10px; }
+    .header { max-width:1500px; border:2px solid #60a5fa; border-radius:20px; background:linear-gradient(115deg,#071b49,#123c83 55%,#151044); box-shadow:0 0 24px #2563eb66, inset 0 0 18px #60a5fa22; }
+    .header h1 { color:#fde047; font-size:clamp(1.25rem,3vw,2rem); text-shadow:0 2px 12px #f59e0b88; }
+    .container { max-width:1500px; grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr); gap:14px; }
+    .panel { background:linear-gradient(145deg,#10264d,#101b38 65%,#17143d); border:1px solid #3974c8; border-radius:17px; box-shadow:0 8px 25px #02061788, inset 0 1px 0 #ffffff18; padding:15px; scroll-margin-top:12px; }
+    .panel h2 { color:#f8fafc; border-bottom:1px solid #4779bd66; padding-bottom:9px; }
+    .upload-box { background:linear-gradient(135deg,#0b2c54,#12234a); border:2px dashed #38bdf8; }
+    .voice-box { background:linear-gradient(135deg,#063b36,#102c4c); border:1px solid #2dd4bf; }
+    .style-box { background:linear-gradient(135deg,#33204f,#142b50); border:1px solid #c084fc; }
+    .btn { border-radius:11px; min-height:42px; padding:10px 14px; box-shadow:0 3px 10px #02061766; border:1px solid #ffffff22; }
+    .btn-accent { background:linear-gradient(135deg,#facc15,#f97316); color:#211400; }
+    .btn-primary { background:linear-gradient(135deg,#2563eb,#06b6d4); }
+    .btn-success { background:linear-gradient(135deg,#059669,#22c55e); }
+    .btn-danger { background:linear-gradient(135deg,#dc2626,#f43f5e); }
+    .btn-outline { background:linear-gradient(135deg,#1e3a66,#172554); border:1px solid #60a5fa88; }
+    .effect-card { background:linear-gradient(135deg,#0c1b37,#142b50); border-color:#426ba5; min-height:54px; }
+    .effect-card.active { background:linear-gradient(135deg,#713f12,#422006); border-color:#facc15; }
+    .scene-item { background:#0a1934; border-color:#31578d; }
+    .scene-item.active { background:#1c3261; border-color:#facc15; }
+    .canvas-wrap { border:2px solid #38bdf8; box-shadow:0 0 18px #0ea5e955; }
+    input[type="file"] { display:block; width:100%; max-width:100%; padding:9px; border:1px dashed #5794d8; border-radius:10px; background:#081a35; color:#e2e8f0; }
+    input[type="range"] { accent-color:#facc15; }
+    .quick-nav { max-width:1500px; margin:0 auto 14px; padding:11px; border:1px solid #4f8de0; border-radius:16px; background:linear-gradient(100deg,#071b40,#142c61,#25154c); box-shadow:0 8px 22px #02061788; }
+    .quick-nav-title { color:#fde68a; font-weight:800; margin:0 0 8px 3px; font-size:.95rem; }
+    .quick-nav-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .quick-nav a { display:flex; justify-content:center; align-items:center; text-align:center; min-height:44px; padding:8px 6px; border-radius:10px; color:#fff; text-decoration:none; font-weight:700; font-size:.84rem; background:linear-gradient(135deg,#1d4ed8,#0e7490); border:1px solid #93c5fd88; box-shadow:0 3px 9px #02061788; }
+    .quick-nav a:nth-child(3n) { background:linear-gradient(135deg,#7e22ce,#4338ca); }
+    .quick-nav a:nth-child(4n) { background:linear-gradient(135deg,#047857,#0f766e); }
+    .quick-nav a:active { transform:scale(.97); }
+    .feature-strip { max-width:1500px; margin:0 auto 14px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+    .feature-chip { text-align:center; border:1px solid #60a5fa88; border-radius:12px; padding:9px 5px; color:#e0f2fe; background:linear-gradient(145deg,#0c2852,#111c40); font-size:.78rem; font-weight:700; }
+    .feature-chip b { display:block; color:#fde047; font-size:1.25rem; margin-bottom:2px; }
+    @media(max-width:940px) { .container { grid-template-columns:1fr; } }
+    @media(max-width:600px) {
+      body { padding:7px; }
+      .header { padding:12px; }
+      .header .flex { width:100%; }
+      .header .btn { flex:1 1 100%; width:100%; }
+      .quick-nav-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .feature-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .panel { padding:12px; }
+      .controls-row .btn { flex:1 1 100%; }
+      .btn { white-space:normal; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- शीर्ष हेडर -->
+  <header class="header">
+    <div>
+      <h1>🎬 LDR Story Drama Production House</h1>
+      <p>लेखक: एलडीआर श्री राम सहनी | किरदार, फ़ॉन्ट स्टाइल, वॉइसओवर और ऑटो-सेव ड्रामा स्टूडियो</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="btn btn-accent" id="addSceneBtn">➕ नया सीन जोड़ें</button>
+      <button type="button" class="btn btn-primary" id="downloadAppBtn" title="इस पूरे स्टूडियो ऐप की HTML फ़ाइल फ़ोन/कंप्यूटर में सेव करें">📥 ऐप फ़ाइल (.html) डाउनलोड करें</button>
+      <button type="button" class="btn btn-success" id="saveServerBtn" title="सभी सीन सर्वर पर सेव करें">☁️ सर्वर पर सेव</button>
+      <button type="button" class="btn btn-outline" id="loadServerBtn" title="सर्वर से सीन लोड करें">📥 सर्वर से लोड</button>
+      <button type="button" class="btn btn-outline" id="resetSavedBtn" title="सेव किए गए सीन रीसेट करें">♻️ सेव सीन रीसेट</button>
+    </div>
+  </header>
+
+  <nav class="quick-nav" aria-label="LDR Studio फीचर मेन्यू">
+    <div class="quick-nav-title">🎬 सभी फीचर — सीधे खोलने के लिए बटन दबाएँ</div>
+    <div class="quick-nav-links">
+      <a href="#sceneListPanel">🎞️ सीन लिस्ट</a>
+      <a href="#sceneEditorPanel">🖼️ फोटो / बैकग्राउंड</a>
+      <a href="#multiCharacterPanel">🗣️ आवाज़ / AI Lip-Sync</a>
+      <a href="#propLibraryPanel">🧰 ड्रामा सामान</a>
+      <a href="#musicPanel">🎵 संगीत</a>
+      <a href="#filmDirectorPanel">🎥 किरदार / कैमरा</a>
+      <a href="#previewPanel">📺 लाइव प्रीव्यू</a>
+      <a href="#previewPanel">⬇️ वीडियो रिकॉर्ड / डाउनलोड</a>
+    </div>
+  </nav>
+  <div class="feature-strip" aria-label="स्टूडियो के मुख्य फीचर">
+    <div class="feature-chip"><b>🖼️</b>फोटो और कटआउट</div>
+    <div class="feature-chip"><b>🎞️</b>कई सीन</div>
+    <div class="feature-chip"><b>🗣️</b>किरदार संवाद</div>
+    <div class="feature-chip"><b>🎵</b>आवाज़ और संगीत</div>
+    <div class="feature-chip"><b>🎬</b>वीडियो एक्सपोर्ट</div>
+  </div>
+
+  <main class="container">
+    <!-- बायाँ कॉलम: सीन लिस्ट, सीन एडिटर और ग्लोबल बैकग्राउंड ऑडियो -->
+    <div>
+      <!-- 1. सीन लिस्ट पैनल -->
+      <section class="panel" id="sceneListPanel">
+        <h2>
+          <span>🎞️ सीन लिस्ट (कहानी के हिस्से)</span>
+          <div class="flex items-center gap-2">
+            <span class="save-badge" id="autoSaveBadge">💾 ऑटो-सेव सक्रिय</span>
+            <span id="sceneCountBadge" style="font-size:0.82rem; color:var(--accent);">कुल सीन: 2</span>
+          </div>
+        </h2>
+        <div class="scene-list" id="sceneListContainer"></div>
+      </section>
+
+      <!-- 2. सीन संपादन पैनल -->
+      <section class="panel" id="sceneEditorPanel">
+        <h2 id="editingHeader">✏️ सीन 1 संपादित करें</h2>
+
+        <!-- फ़ोटो अपलोड बॉक्स -->
+        <div class="upload-box">
+          <label for="backgroundInput">🏰 सीन का बैकग्राउंड फोटो (महल, गेट, गाँव, जंगल आदि)</label>
+          <input type="file" id="backgroundInput" accept="image/*" class="w-full text-sm text-slate-300" />
+          <p class="status-text">यह फोटो पूरे वीडियो सीन के पीछे लगेगी। हर सीन का अपना अलग बैकग्राउंड रख सकते हैं।</p>
+          <div id="backgroundPreview" style="margin:8px 0"></div>
+          <label for="photoInput" style="margin-top:12px">🎭 मुख्य किरदार की फ़ोटो (बैकग्राउंड के ऊपर)</label>
+          <input type="file" id="photoInput" accept="image/*" class="w-full text-sm text-slate-300" />
+          <div class="flex flex-wrap gap-2" style="margin-top:8px">
+            <button type="button" class="btn btn-success btn-sm" id="removeMainBgBtn">✂️ मुख्य किरदार का बैकग्राउंड हटाएँ</button>
+          </div>
+          <label for="multiPhotoInput" style="margin-top:12px">👨‍👩‍👧‍👦 एक साथ कई किरदारों की फ़ोटो जोड़ें</label>
+          <input type="file" id="multiPhotoInput" accept="image/*" multiple class="w-full text-sm text-slate-300" />
+          <p class="status-text">एक साथ कई फोटो चुनें। सभी फोटो वीडियो स्क्रीन पर साथ दिखाई देंगी। हर फोटो के नीचे उसका बैकग्राउंड हटाने का बटन मिलेगा।</p>
+          <div id="multiPhotoPreview" class="flex flex-wrap gap-2" style="margin-top:8px"></div>
+          <p class="status-text">AI कटआउट PNG में सेव होगा। पहली बार मॉडल डाउनलोड होने में समय लग सकता है (लगभग 40 MB)। फोटो आपके ब्राउज़र में ही प्रोसेस होगी।</p>
+          <p class="status-text" id="photoStatus">इस सीन के लिए फ़ोटो चुनें (JPG / PNG — कम्प्रेस होकर अपने आप सेव होगी)</p>
+        </div>
+
+        <!-- वीडियो इफ़ेक्ट्स -->
+        <label>इस सीन का वीडियो इफ़ेक्ट चुनें</label>
+        <div class="effect-grid" id="effectGrid">
+          <button type="button" class="effect-card active" data-effect="none">✨ Normal (सामान्य)</button>
+          <button type="button" class="effect-card" data-effect="zoom">🔍 Drama Zoom (ज़ूम)</button>
+          <button type="button" class="effect-card" data-effect="shake">⚡ Action Shake (कंपन)</button>
+          <button type="button" class="effect-card" data-effect="vintage">🎞️ Vintage (पुराना फ़िल्म)</button>
+          <button type="button" class="effect-card" data-effect="cinema">🌙 Night Cinema (डार्क)</button>
+          <button type="button" class="effect-card" data-effect="pulse">💓 Pulse Glow (चमक)</button>
+        </div>
+
+        <!-- सीन का नाम और किरदार का नाम -->
+        <div class="grid-2">
+          <div>
+            <label for="sceneTitle">सीन का नाम</label>
+            <input type="text" id="sceneTitle" placeholder="जैसे: सीन 1: शुरुआत" />
+          </div>
+          <div>
+            <label for="characterName">🎭 किरदार का नाम (Character Name)</label>
+            <input type="text" id="characterName" placeholder="जैसे: सूत्रधार / नायक / राघव" />
+          </div>
+        </div>
+
+        <!-- समय और डायलॉग की जगह -->
+        <div class="grid-2">
+          <div>
+            <label for="sceneDuration">सीन का समय (सेकंड में)</label>
+            <input type="number" id="sceneDuration" min="2" max="120" value="5" />
+          </div>
+          <div>
+            <label for="textPos">डायलॉग की जगह</label>
+            <select id="textPos">
+              <option value="bottom">नीचे (Subtitle स्टाइल)</option>
+              <option value="top">ऊपर</option>
+              <option value="center">बीच में</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- डायलॉग टेक्स्ट -->
+        <label for="dialogueText">डायलॉग / कहानी की पंक्ति</label>
+        <textarea id="dialogueText" placeholder="यहाँ किरदार का डायलॉग लिखें..."></textarea>
+
+        <!-- नया फ़ीचर: किरदार और डायलॉग के लिए फ़ॉन्ट का आकार और रंग -->
+        <div class="style-box">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
+            <span style="font-size:0.88rem; font-weight:700; color:#fbbf24;">🎨 फ़ॉन्ट का आकार और रंग (किरदार व डायलॉग)</span>
+            <button type="button" class="btn btn-outline btn-sm" id="applyStyleAllBtn">📋 सभी सीन पर यही फ़ॉन्ट/रंग लागू करें</button>
+          </div>
+
+          <div class="grid-2">
+            <!-- किरदार नाम स्टाइलिंग -->
+            <div>
+              <label for="charFontSize">किरदार नाम का आकार</label>
+              <select id="charFontSize">
+                <option value="13">छोटा (13px)</option>
+                <option value="15" selected>सामान्य (15px)</option>
+                <option value="18">बड़ा (18px)</option>
+                <option value="21">बहुत बड़ा (21px)</option>
+              </select>
+
+              <label>किरदार नाम बैज का रंग</label>
+              <div class="color-row" id="charColorSwatches">
+                <button type="button" class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;" title="सुनहरा (Amber)"></button>
+                <button type="button" class="color-swatch" data-color="#ef4444" style="background:#ef4444;" title="लाल (Red)"></button>
+                <button type="button" class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;" title="नीला (Blue)"></button>
+                <button type="button" class="color-swatch" data-color="#10b981" style="background:#10b981;" title="हरा (Green)"></button>
+                <button type="button" class="color-swatch" data-color="#a855f7" style="background:#a855f7;" title="बैंगनी (Purple)"></button>
+                <input type="color" id="charColorPicker" value="#f59e0b" title="अपना रंग चुनें" />
+              </div>
+            </div>
+
+            <!-- डायलॉग टेक्स्ट स्टाइलिंग -->
+            <div>
+              <label for="dialogueFontSize">डायलॉग का आकार</label>
+              <select id="dialogueFontSize">
+                <option value="15">छोटा (15px)</option>
+                <option value="18" selected>सामान्य (18px)</option>
+                <option value="22">बड़ा (22px)</option>
+                <option value="26">बहुत बड़ा (26px)</option>
+              </select>
+
+              <label>डायलॉग अक्षरों का रंग</label>
+              <div class="color-row" id="dialogueColorSwatches">
+                <button type="button" class="color-swatch" data-color="#ffffff" style="background:#ffffff;" title="सफ़ेद (White)"></button>
+                <button type="button" class="color-swatch" data-color="#fde047" style="background:#fde047;" title="पीला (Yellow)"></button>
+                <button type="button" class="color-swatch" data-color="#38bdf8" style="background:#38bdf8;" title="आसमानी (Cyan)"></button>
+                <button type="button" class="color-swatch" data-color="#86efac" style="background:#86efac;" title="हल्का हरा (Light Green)"></button>
+                <button type="button" class="color-swatch" data-color="#f9a8d4" style="background:#f9a8d4;" title="गुलाबी (Pink)"></button>
+                <input type="color" id="dialogueColorPicker" value="#ffffff" title="अपना रंग चुनें" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- हर सीन का अलग वॉइसओवर / ऑडियो -->
+        <div class="voice-box">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <label style="margin-top:0; color:#93c5fd; font-weight:700;">🎙️ इस सीन का अलग वॉइसओवर / ऑडियो</label>
+            <button type="button" class="btn btn-danger btn-sm" id="clearSceneAudioBtn" style="display:none;">🗑️ वॉइस हटाएं</button>
+          </div>
+          <input type="file" id="sceneAudioInput" accept="audio/*" class="w-full text-sm text-slate-300 mt-1" />
+          <p class="status-text" id="sceneAudioStatus">इस सीन के डायलॉग की आवाज़ (MP3 / WAV / M4A) चुनें।</p>
+          <div class="grid-2 items-center mt-2">
+            <div>
+              <label for="voiceVolumeRange">🎙️ वॉइसओवर आवाज़ (Volume): <span id="voiceVolumeVal" class="text-sky-300 font-bold">100%</span></label>
+              <input type="range" id="voiceVolumeRange" min="0" max="100" value="100" class="w-full accent-sky-400" />
+            </div>
+            <div>
+              <audio id="sceneAudioPreview" controls style="display:none;"></audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- मल्टी-किरदार संवाद और AI Lip-Sync कनेक्शन -->
+      <section class="panel" id="multiCharacterPanel">
+        <h2>👥 मल्टी-किरदार डायलॉग और AI Lip-Sync</h2>
+        <p class="status-text">हर लाइन में एक किरदार लिखें: किरदार का नाम | उसका डायलॉग। उदाहरण: आरव | नमस्ते दादाजी। एक-एक करके आवाज़ चलेगी।</p>
+        <label for="multiDialogueLines">🎭 सभी किरदारों के अलग-अलग डायलॉग</label>
+        <textarea id="multiDialogueLines" rows="6" placeholder="आरव | दादाजी, आप कहाँ जा रहे हैं?
+दादाजी | बेटा, मैं बाजार जा रहा हूँ।
+पिंकी | मैं भी आपके साथ चलूँगी।"></textarea>
+        <div class="grid-2">
+          <div>
+            <label for="multiVoiceGender">आवाज़ की पसंद</label>
+            <select id="multiVoiceGender"><option value="female">महिला / लड़की</option><option value="male">पुरुष / लड़का</option><option value="any">कोई भी उपलब्ध हिंदी आवाज़</option></select>
+          </div>
+          <div>
+            <label for="multiVoiceRate">बोलने की गति</label>
+            <select id="multiVoiceRate"><option value="0.75">धीमी</option><option value="0.9" selected>सामान्य</option><option value="1.05">तेज़</option></select>
+          </div>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" id="speakAllCharactersBtn">🔊 सभी किरदार बुलवाएँ</button>
+          <button type="button" class="btn btn-outline" id="stopAllCharactersBtn">⏹ आवाज़ रोकें</button>
+          <button type="button" class="btn btn-success" id="previewCharacterListBtn">📋 डायलॉग जाँचें</button>
+        </div>
+        <p class="status-text" id="multiVoiceStatus" aria-live="polite">मोबाइल/ब्राउज़र में उपलब्ध हिंदी आवाज़ का उपयोग होगा। अलग-अलग उम्र की असली आवाज़ की गारंटी ब्राउज़र नहीं देता।</p>
+        <div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;">
+          <strong style="color:#34d399;">🌐 सर्वर और AI Lip-Sync कनेक्शन</strong>
+          <p class="status-text">यह सुविधा AI सर्वर/API से ही फोटो का मुँह वास्तविक रूप से एनिमेट करेगी और सीन को क्लाउड/सर्वर पर सेव करेगी। नीचे अपने सर्वर का HTTPS पता और प्रोजेक्ट ID डालें।</p>
+          <div class="grid-2">
+            <div>
+              <label for="serverBaseUrlInput">मुख्य सर्वर Base URL (HTTPS)</label>
+              <input type="text" id="serverBaseUrlInput" placeholder="https://your-server.example" autocomplete="url" />
+            </div>
+            <div>
+              <label for="serverProjectIdInput">प्रोजेक्ट ID (Project ID)</label>
+              <input type="text" id="serverProjectIdInput" value="ldr-default-project" placeholder="जैसे: ldr-story-1" />
+            </div>
+          </div>
+          <label for="lipSyncEndpoint">AI Lip-Sync API URL (वैकल्पिक — खाली छोड़ने पर Base URL + /api/lipsync चलेगा)</label>
+          <input type="text" id="lipSyncEndpoint" placeholder="https://your-server.example/api/lipsync" autocomplete="url" />
+          <label for="lipSyncCharacter">किस किरदार को बोलवाना है?</label>
+          <input type="text" id="lipSyncCharacter" placeholder="जैसे: आरव" />
+          <label for="lipSyncDialogue">उस किरदार का डायलॉग</label>
+          <textarea id="lipSyncDialogue" rows="2" placeholder="यहाँ चुने हुए किरदार का डायलॉग लिखें"></textarea>
+          <div class="grid-2">
+            <div><label for="lipSyncFormat">वीडियो आकार</label><select id="lipSyncFormat"><option value="16:9">YouTube 16:9</option><option value="9:16">Facebook Reels 9:16</option></select></div>
+            <div><label for="lipSyncVoice">आवाज़</label><select id="lipSyncVoice"><option value="female">Female</option><option value="male">Male</option></select></div>
+          </div>
+          <button type="button" class="btn btn-success" id="generateAiLipSyncBtn">✨ AI Lip-Sync वीडियो बनाएँ</button>
+          <a id="aiLipSyncDownload" class="btn btn-accent" style="display:none;margin-top:8px;" download="ldr-ai-lipsync.webm">⬇️ AI वीडियो डाउनलोड करें</a>
+          <p class="status-text" id="aiLipSyncStatus" aria-live="polite">API कनेक्शन अभी सेट नहीं है।</p>
+        </div>
+      </section>
+
+
+      <!-- हथियार और सामान लाइब्रेरी -->
+      <section class="panel" id="propLibraryPanel">
+        <h2>🧰 ड्रामा सामान लाइब्रेरी — हथियार, राजसी वस्तुएँ, प्रेम और जादू</h2>
+        <p class="status-text">सामान चुनें और किरदार के हाथ/चेहरे/सिर के पास लगाएँ। प्रीव्यू में सामान को उंगली/माउस से खींचकर सही जगह भी रखें।</p>
+        <div class="grid-2">
+          <div>
+            <label for="propCategory">📁 सामान का फ़ोल्डर</label>
+            <select id="propCategory">
+              <option value="all">सभी सामान</option>
+              <option value="war">⚔️ युद्ध और हथियार</option>
+              <option value="royal">👑 राजा-रानी और राजदरबार</option>
+              <option value="armor">🛡️ सैनिक और सुरक्षा</option>
+              <option value="romance">🌹 प्रेम-कथा</option>
+              <option value="magic">✨ जादू और रहस्य</option>
+              <option value="daily">🏺 सामान्य सामान</option>
+            </select>
+          </div>
+          <div>
+            <label for="propSearch">🔎 सामान खोजें</label>
+            <input id="propSearch" type="search" placeholder="जैसे तलवार, मुकुट, फूल..." />
+          </div>
+        </div>
+        <div id="propChoices" class="effect-grid" style="margin-top:10px;"></div>
+        <div class="grid-2 mt-3">
+          <div>
+            <label for="propAnchor">किरदार पर लगाने की जगह</label>
+            <select id="propAnchor">
+              <option value="handR">दायाँ हाथ</option>
+              <option value="handL">बायाँ हाथ</option>
+              <option value="face">चेहरे के पास</option>
+              <option value="head">सिर / मुकुट</option>
+              <option value="center">शरीर के बीच</option>
+              <option value="custom">अपनी जगह (खींचकर रखें)</option>
+            </select>
+          </div>
+          <div>
+            <label for="propScale">सामान का आकार: <span id="propScaleValue">100%</span></label>
+            <input id="propScale" type="range" min="25" max="220" value="100" />
+          </div>
+        </div>
+        <div class="grid-2 mt-2">
+          <div>
+            <label for="propRotation">घुमाव: <span id="propRotationValue">0°</span></label>
+            <input id="propRotation" type="range" min="-180" max="180" value="0" />
+          </div>
+          <div>
+            <label for="propCustomImage">अपना PNG सामान जोड़ें (पारदर्शी बैकग्राउंड बेहतर)</label>
+            <input id="propCustomImage" type="file" accept="image/png,image/webp,image/*" />
+          </div>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn btn-accent" id="addPropBtn">➕ चुना सामान सीन में लगाएँ</button>
+          <button type="button" class="btn btn-outline" id="removePropBtn">🗑️ चुना सामान हटाएँ</button>
+          <button type="button" class="btn btn-outline" id="clearPropsBtn">सभी सामान हटाएँ</button>
+        </div>
+        <p class="status-text" id="propStatus">पहले फ़ोल्डर से सामान चुनें। हर सीन का सामान अलग सेव होगा।</p>
+      </section>
+
+            <!-- 3. ग्लोबल बैकग्राउंड ऑडियो पैनल -->
+      <section class="panel" id="musicPanel">
+        <h2>🎵 बैकग्राउंड ऑडियो / म्यूज़िक (पूरी कहानी के पीछे)</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="file" id="bgAudioInput" accept="audio/*" class="flex-1 text-sm text-slate-300" />
+          <button type="button" class="btn btn-outline btn-sm" id="clearBgAudioBtn" style="display:none;">हटाएं</button>
+        </div>
+        <p class="status-text" id="bgAudioStatus">यह म्यूज़िक पूरी कहानी के दौरान हल्की आवाज़ में पीछे चलेगा।</p>
+        <div class="grid-2 items-center mt-2">
+          <div>
+            <label for="bgVolumeRange">🎵 बैकग्राउंड म्यूज़िक आवाज़ (Volume): <span id="bgVolumeVal" class="text-amber-400 font-bold">35%</span></label>
+            <input type="range" id="bgVolumeRange" min="0" max="100" value="35" class="w-full accent-amber-500" />
+          </div>
+          <div>
+            <audio id="bgAudioPlayer" controls loop></audio>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- दायाँ कॉलम: लाइव प्रीव्यू और वीडियो रिकॉर्डिंग -->
+    <div>
+      <section class="panel" id="filmDirectorPanel">
+        <h2>🎬 फिल्म डायरेक्टर — किरदार और कैमरा कंट्रोल</h2>
+        <p class="status-text">प्रीव्यू में किसी किरदार को टच करें। फिर उसे खिसकाएँ, उसका संवाद लिखें और एक्शन चुनें।</p>
+        <div class="grid-2">
+          <div><label for="actorSelect">चुना हुआ किरदार</label><select id="actorSelect"><option value="-1">किरदार चुनें</option></select></div>
+          <div><label for="actorLabel">किरदार का नाम</label><input id="actorLabel" type="text" placeholder="जैसे बाबू / आरव" /></div>
+        </div>
+        <label for="actorDialogue">इस किरदार से क्या बुलवाना है?</label>
+        <textarea id="actorDialogue" rows="2" placeholder="जैसे: बाबू, भाई तू बैठ जा।"></textarea>
+        <div class="flex flex-wrap gap-2" style="margin-top:8px">
+          <button class="btn btn-primary" id="actorSpeakBtn" type="button">🔊 यह किरदार बुलवाएँ</button>
+          <button class="btn btn-outline" id="actorStopSpeakBtn" type="button">आवाज़ रोकें</button>
+        </div>
+        <div style="border:1px solid rgba(251,191,36,0.45);border-radius:10px;padding:10px;margin:10px 0;background:rgba(15,23,42,0.55);">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <strong style="color:#fde047;font-size:0.86rem;">👄 लाइव लिप-सिंक (ऑडियो व संवाद से होंठ हिलाएँ)</strong>
+            <label style="margin:0;display:inline-flex;align-items:center;gap:6px;color:#e2e8f0;cursor:pointer;">
+              <input type="checkbox" id="lipSyncEnableChk" checked /> चालू रखें
+            </label>
+          </div>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <label for="lipMouthY">मुँह की ऊँचाई (ऊपर ↔ नीचे): <span id="lipMouthYVal">36%</span></label>
+              <input type="range" id="lipMouthY" min="15" max="75" value="36" />
+            </div>
+            <div>
+              <label for="lipMouthX">मुँह बाएँ ↔ दाएँ: <span id="lipMouthXVal">50%</span></label>
+              <input type="range" id="lipMouthX" min="25" max="75" value="50" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:4px;">
+            <div>
+              <label for="lipMouthSize">मुँह का आकार: <span id="lipMouthSizeVal">100%</span></label>
+              <input type="range" id="lipMouthSize" min="50" max="200" value="100" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm w-full" id="testLipSyncBtn">👄 लिप-सिंक टेस्ट करें (3s)</button>
+            </div>
+          </div>
+        </div>
+        <label>किरदार से क्या करवाना है?</label>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-outline btn-sm actor-action" data-action="stand" type="button">🧍 खड़ा</button>
+          <button class="btn btn-outline btn-sm actor-action" data-action="sit" type="button">🪑 बैठा दिखाएँ</button>
+          <button class="btn btn-outline btn-sm actor-action" data-action="walk" type="button">🚶 चलना</button>
+          <button class="btn btn-outline btn-sm actor-action" data-action="eat" type="button">🍽️ खाना</button>
+          <button class="btn btn-outline btn-sm actor-action" data-action="talk" type="button">🗣️ बात करना</button>
+          <button class="btn btn-outline btn-sm actor-action" data-action="look" type="button">👀 सामने देखना</button>
+        </div>
+        <div class="grid-2" style="margin-top:10px">
+          <div><label for="actorScale">किरदार का आकार</label><input id="actorScale" type="range" min="40" max="180" value="100" /></div>
+          <div><label for="actorX">बाएँ ↔ दाएँ</label><input id="actorX" type="range" min="0" max="100" value="50" /></div>
+        </div>
+        <label>🎥 फिल्म कैमरा</label>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-outline btn-sm" id="camZoomIn" type="button">🔍 ज़ूम इन</button>
+          <button class="btn btn-outline btn-sm" id="camZoomOut" type="button">🔎 ज़ूम आउट</button>
+          <button class="btn btn-outline btn-sm" id="camFocus" type="button">🎯 चुने किरदार पर</button>
+          <button class="btn btn-outline btn-sm" id="camAll" type="button">👥 सभी किरदार</button>
+          <button class="btn btn-outline btn-sm" id="camNext" type="button">🎞️ अगला चेहरा</button>
+          <button class="btn btn-outline btn-sm" id="camReset" type="button">↩️ कैमरा रीसेट</button>
+        </div>
+        <label for="logoInput" style="margin-top:12px">🏷️ अपना LDR लोगो लगाएँ</label>
+        <input id="logoInput" type="file" accept="image/*" />
+        <p class="status-text" id="directorStatus" aria-live="polite">किरदार को छूकर चुनें। रिकॉर्डिंग में कैमरा और लोगो भी شامل होंगे।</p>
+      </section>
+      <section class="panel" id="previewPanel">
+        <h2>📺 लाइव ड्रामा प्रीव्यू (640×360)</h2>
+        <div class="canvas-wrap">
+          <canvas id="dramaCanvas" width="640" height="360"></canvas>
+        </div>
+
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" id="playFullDramaBtn">▶️ पूरी कहानी चलाएं</button>
+          <button type="button" class="btn btn-outline" id="stopDramaBtn">⏹️ रोकें</button>
+          <button type="button" class="btn btn-success" id="recordBtn">⏺️ वीडियो रिकॉर्ड करें</button>
+        </div>
+
+        <!-- वीडियो डाउनलोड कार्ड (रिकॉर्डिंग पूरी होने पर प्रमुखता से दिखता है) -->
+        <div id="downloadBox" class="mt-3 p-3 rounded-xl border border-emerald-500/40 bg-emerald-950/30" style="display:none;">
+          <p class="text-sm text-emerald-300 font-semibold mb-2">✅ आपका ड्रामा वीडियो तैयार हो गया है!</p>
+          <a id="downloadLink" class="btn btn-accent w-full text-center" download="ldr-full-drama.webm">⬇️ वीडियो डाउनलोड करें (.webm)</a>
+          <p class="status-text">डाउनलोड के बाद फ़ाइल आपके फ़ोन/कंप्यूटर के <strong>Downloads</strong> फ़ोल्डर में सेव हो जाएगी।</p>
+        </div>
+
+        <p class="status-text" id="statusMsg">तैयार है। म्यूज़िक और वॉइसओवर की आवाज़ सेट करके लाइव प्रीव्यू या रिकॉर्डिंग करें।</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'ldr_story_drama_scenes_v3';
+    const SERVER_CONFIG_KEY = 'ldr_server_config_v1';
+    const SERVER_CONFIG = {
+      baseUrl: 'https://your-server.example',
+      saveScenesEndpoint: '/api/scenes/save',
+      loadScenesEndpoint: '/api/scenes/load',
+      lipSyncEndpoint: '/api/lipsync',
+      apiKey: ''
+    };
+    let sequenceTimer = null;
+
+    const canvas = document.getElementById('dramaCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const sceneListContainer = document.getElementById('sceneListContainer');
+    const sceneCountBadge = document.getElementById('sceneCountBadge');
+    const autoSaveBadge = document.getElementById('autoSaveBadge');
+    const editingHeader = document.getElementById('editingHeader');
+    const addSceneBtn = document.getElementById('addSceneBtn');
+    const downloadAppBtn = document.getElementById('downloadAppBtn');
+    const resetSavedBtn = document.getElementById('resetSavedBtn');
+
+    const photoInput = document.getElementById('photoInput');
+    const backgroundInput = document.getElementById('backgroundInput');
+    const backgroundPreview = document.getElementById('backgroundPreview');
+    const multiPhotoInput = document.getElementById('multiPhotoInput');
+    const multiPhotoPreview = document.getElementById('multiPhotoPreview');
+    const removeMainBgBtn = document.getElementById('removeMainBgBtn');
+    const photoStatus = document.getElementById('photoStatus');
+    let backgroundRemovalModulePromise = null;
+    let backgroundRemovalBusy = false;
+    const effectCards = document.querySelectorAll('.effect-card');
+    const sceneTitleInput = document.getElementById('sceneTitle');
+    const characterNameInput = document.getElementById('characterName');
+    const sceneDurationInput = document.getElementById('sceneDuration');
+    const dialogueInput = document.getElementById('dialogueText');
+    const textPosSelect = document.getElementById('textPos');
+
+    // फ़ॉन्ट आकार और रंग के इनपुट एलिमेंट्स
+    const charFontSizeSelect = document.getElementById('charFontSize');
+    const charColorPicker = document.getElementById('charColorPicker');
+    const charColorSwatches = document.querySelectorAll('#charColorSwatches .color-swatch');
+    const dialogueFontSizeSelect = document.getElementById('dialogueFontSize');
+    const dialogueColorPicker = document.getElementById('dialogueColorPicker');
+    const dialogueColorSwatches = document.querySelectorAll('#dialogueColorSwatches .color-swatch');
+    const applyStyleAllBtn = document.getElementById('applyStyleAllBtn');
+
+    // सीन-विशिष्ट ऑडियो एलिमेंट्स
+    const sceneAudioInput = document.getElementById('sceneAudioInput');
+    const sceneAudioStatus = document.getElementById('sceneAudioStatus');
+    const sceneAudioPreview = document.getElementById('sceneAudioPreview');
+    const clearSceneAudioBtn = document.getElementById('clearSceneAudioBtn');
+    const voiceVolumeRange = document.getElementById('voiceVolumeRange');
+    const voiceVolumeVal = document.getElementById('voiceVolumeVal');
+
+    // ग्लोबल बैकग्राउंड ऑडियो एलिमेंट्स
+    const bgAudioInput = document.getElementById('bgAudioInput');
+    const bgAudioStatus = document.getElementById('bgAudioStatus');
+    const bgAudioPlayer = document.getElementById('bgAudioPlayer');
+    const clearBgAudioBtn = document.getElementById('clearBgAudioBtn');
+    const bgVolumeRange = document.getElementById('bgVolumeRange');
+    const bgVolumeVal = document.getElementById('bgVolumeVal');
+
+    const playFullDramaBtn = document.getElementById('playFullDramaBtn');
+    const stopDramaBtn = document.getElementById('stopDramaBtn');
+    const recordBtn = document.getElementById('recordBtn');
+    const downloadBox = document.getElementById('downloadBox');
+    const downloadLink = document.getElementById('downloadLink');
+    const statusMsg = document.getElementById('statusMsg');
+
+    // सीन वॉइसओवर प्लेबैक प्लेयर
+    const activeVoicePlayer = new Audio();
+    activeVoicePlayer.crossOrigin = 'anonymous';
+
+    // डिफ़ॉल्ट सीन डेटा
+    function getDefaultScenes() {
+      return [
+        {
+          title: 'सीन 1: शुरुआत',
+          character: 'सूत्रधार',
+          dialogue: 'हर बड़ी कहानी एक छोटे से कदम और सच्चे हौसले से शुरू होती है।',
+          effect: 'zoom',
+          duration: 5,
+          textPos: 'bottom',
+          charFontSize: 15,
+          charColor: '#f59e0b',
+          dialogueFontSize: 18,
+          dialogueColor: '#ffffff',
+          imageData: null,
+          multiImages: [],
+          imageName: '',
+          props: [],
+          imageObj: null,
+          voiceUrl: null,
+          voiceName: ''
+        },
+        {
+          title: 'सीन 2: संघर्ष का मोड़',
+          character: 'राघव',
+          dialogue: 'जब रास्ते कठिन हों, तभी इंसान की असली पहचान सामने आती है।',
+          effect: 'cinema',
+          duration: 5,
+          textPos: 'bottom',
+          charFontSize: 15,
+          charColor: '#38bdf8',
+          dialogueFontSize: 18,
+          dialogueColor: '#fde047',
+          imageData: null,
+          multiImages: [],
+          imageName: '',
+          props: [],
+          imageObj: null,
+          voiceUrl: null,
+          voiceName: ''
+        }
+      ];
+    }
+
+    let scenes = [];
+    let activeIndex = 0;
+    let frameCount = 0;
+    let isSequencePlaying = false;
+    // वीडियो + ऑडियो रिकॉर्डिंग वेरिएबल्स (GainNode सहित)
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let isRecording = false;
+    let audioCtx = null;
+    let audioDest = null;
+    let bgSourceNode = null;
+    let voiceSourceNode = null;
+    let bgGainNode = null;
+    let voiceGainNode = null;
+    let voiceAnalyserNode = null;
+    let voiceFreqData = null;
+    window.ldrLipSyncEnabled = true;
+    window.ldrLipTestUntil = 0;
+    window.ldrTtsSpeaking = false;
+    window.ldrTtsSpeakerName = '';
+
+    // किसी बैज रंग के ऊपर टेक्स्ट काला या सफ़ेद रखें ताकि साफ़ दिखे
+    function getContrastTextColor(hexColor) {
+      try {
+        const hex = hexColor.replace('#', '');
+        const r = parseInt(hex.substring(0, 2), 16);
+        const g = parseInt(hex.substring(2, 4), 16);
+        const b = parseInt(hex.substring(4, 6), 16);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        return brightness > 145 ? '#0f172a' : '#ffffff';
+      } catch (e) {
+        return '#0f172a';
+      }
+    }
+
+    // इमेज को हल्का कम्प्रेस करना ताकि localStorage में आसानी से सेव हो सके
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const tempCanvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            tempCanvas.width = width;
+            tempCanvas.height = height;
+            const tCtx = tempCanvas.getContext('2d');
+            tCtx.drawImage(img, 0, 0, width, height);
+
+            const compressedDataUrl = tempCanvas.toDataURL('image/jpeg', quality);
+            const finalImg = new Image();
+            finalImg.onload = () => resolve({ dataUrl: compressedDataUrl, imageObj: finalImg });
+            finalImg.onerror = reject;
+            finalImg.src = compressedDataUrl;
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // सेव किए गए Base64 से इमेज लोड करना
+    function hydrateSceneImages(sceneList) {
+      sceneList.forEach((sc) => {
+        if (sc.backgroundData) {
+          const bg = new Image(); bg.onload = () => { sc.backgroundObj = bg; }; bg.src = sc.backgroundData;
+        } else { sc.backgroundObj = null; }
+        if (sc.imageData) {
+          const img = new Image();
+          img.onload = () => {
+            sc.imageObj = img;
+          };
+          img.src = sc.imageData;
+        } else {
+          sc.imageObj = null;
+        }
+        (sc.multiImages || []).forEach(item => { const im = new Image(); im.onload = () => item.imageObj = im; im.src = item.dataUrl; });
+      });
+    }
+
+    // सर्वर सेटिंग्स लोड और सेव करना
+    function loadServerConfigFromUI() {
+      const baseEl = document.getElementById('serverBaseUrlInput');
+      const projEl = document.getElementById('serverProjectIdInput');
+      try {
+        const saved = JSON.parse(localStorage.getItem(SERVER_CONFIG_KEY) || '{}');
+        if (saved.baseUrl && baseEl) baseEl.value = saved.baseUrl;
+        if (saved.projectId && projEl) projEl.value = saved.projectId;
+      } catch (e) {}
+      if (baseEl && baseEl.value.trim()) {
+        SERVER_CONFIG.baseUrl = baseEl.value.trim().replace(/\/+$/, '');
+      }
+      return {
+        baseUrl: (baseEl && baseEl.value.trim().replace(/\/+$/, '')) || SERVER_CONFIG.baseUrl,
+        projectId: (projEl && projEl.value.trim()) || 'ldr-default-project'
+      };
+    }
+
+    function saveServerConfigToStorage() {
+      const baseEl = document.getElementById('serverBaseUrlInput');
+      const projEl = document.getElementById('serverProjectIdInput');
+      const cfg = {
+        baseUrl: baseEl ? baseEl.value.trim().replace(/\/+$/, '') : '',
+        projectId: projEl ? projEl.value.trim() : 'ldr-default-project'
+      };
+      if (cfg.baseUrl) SERVER_CONFIG.baseUrl = cfg.baseUrl;
+      try {
+        localStorage.setItem(SERVER_CONFIG_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+      return cfg;
+    }
+
+    // सर्वर पर POST रिक्वेस्ट भेजने का कॉमन फ़ंक्शन
+    async function postToServer(path, payload) {
+      const cfg = saveServerConfigToStorage();
+      const base = cfg.baseUrl || SERVER_CONFIG.baseUrl;
+      const endpoint = path.startsWith('http') ? path : `${base}${path}`;
+      if (!/^https:\/\//i.test(endpoint) || endpoint.includes('your-server.example')) {
+        throw new Error('कृपया पहले नीचे "मुख्य सर्वर Base URL" में अपना असली HTTPS सर्वर पता डालें।');
+      }
+
+      const headers = { 'Content-Type': 'application/json' };
+      if (SERVER_CONFIG.apiKey) {
+        headers['Authorization'] = `Bearer ${SERVER_CONFIG.apiKey}`;
+      }
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        const errText = await response.text().catch(() => '');
+        throw new Error(`सर्वर त्रुटि (${response.status}): ${errText || response.statusText}`);
+      }
+      return response;
+    }
+
+    // सीन डेटा को सर्वर पर सेव करना
+    async function syncScenesToServer() {
+      const cfg = saveServerConfigToStorage();
+      statusMsg.textContent = '⏳ सीन डेटा सर्वर पर भेजा जा रहा है...';
+      try {
+        const cleanScenes = scenes.map((sc) => ({
+          title: sc.title,
+          character: sc.character || '',
+          dialogue: sc.dialogue || '',
+          effect: sc.effect || 'none',
+          duration: Number(sc.duration) > 0 ? Number(sc.duration) : 5,
+          textPos: sc.textPos || 'bottom',
+          charFontSize: Number(sc.charFontSize) || 15,
+          charColor: sc.charColor || '#f59e0b',
+          dialogueFontSize: Number(sc.dialogueFontSize) || 18,
+          dialogueColor: sc.dialogueColor || '#ffffff',
+          imageData: sc.imageData || null,
+          backgroundData: sc.backgroundData || null,
+          multiImages: (sc.multiImages || []).map((item) => ({
+            dataUrl: item.dataUrl,
+            name: item.name || 'किरदार',
+            x: item.x,
+            y: item.y,
+            scale: item.scale,
+            action: item.action,
+            dialogue: item.dialogue
+          })),
+          actorX: sc.x,
+          actorY: sc.y,
+          actorScale: sc.scale,
+          actorAction: sc.action,
+          actorDialogue: sc.dialogue,
+          imageName: sc.imageName || '',
+          props: (sc.props || []).map((p) => ({
+            id: p.id,
+            name: p.name,
+            emoji: p.emoji,
+            imageData: p.imageData || null,
+            x: p.x,
+            y: p.y,
+            size: p.size,
+            rotation: p.rotation
+          }))
+        }));
+
+        const res = await postToServer(SERVER_CONFIG.saveScenesEndpoint, {
+          projectId: cfg.projectId,
+          scenes: cleanScenes
+        });
+        const data = await res.json().catch(() => ({}));
+        autoSaveBadge.textContent = '☁️ सर्वर सेव';
+        statusMsg.textContent = data.message || `✅ प्रोजेक्ट "${cfg.projectId}" के सभी सीन सर्वर पर सेव हो गए।`;
+        return data;
+      } catch (err) {
+        console.error('Server save error:', err);
+        statusMsg.textContent = `⚠️ सर्वर सेव विफल: ${err.message}`;
+      }
+    }
+
+    // सर्वर से सेव किए गए सीन लोड करना
+    async function loadScenesFromServer(silent = false) {
+      const cfg = saveServerConfigToStorage();
+      if (!silent) statusMsg.textContent = '⏳ सर्वर से सीन लोड हो रहे हैं...';
+      try {
+        const res = await postToServer(SERVER_CONFIG.loadScenesEndpoint, {
+          projectId: cfg.projectId
+        });
+        const data = await res.json();
+        const serverScenes = Array.isArray(data) ? data : data.scenes;
+        if (!Array.isArray(serverScenes) || serverScenes.length === 0) {
+          if (!silent) statusMsg.textContent = 'सर्वर पर इस प्रोजेक्ट ID के लिए कोई सेव सीन नहीं मिला।';
+          return null;
+        }
+
+        const hydrated = serverScenes.map((item, i) => ({
+          title: item.title || `सीन ${i + 1}`,
+          character: item.character || '',
+          dialogue: item.dialogue || '',
+          effect: item.effect || 'none',
+          duration: Number(item.duration) > 0 ? Number(item.duration) : 5,
+          textPos: item.textPos || 'bottom',
+          charFontSize: Number(item.charFontSize) || 15,
+          charColor: item.charColor || '#f59e0b',
+          dialogueFontSize: Number(item.dialogueFontSize) || 18,
+          dialogueColor: item.dialogueColor || '#ffffff',
+          imageData: item.imageData || null,
+          backgroundData: item.backgroundData || null,
+          backgroundObj: null,
+          multiImages: Array.isArray(item.multiImages)
+            ? item.multiImages.map((x) => ({ ...x, imageObj: null }))
+            : [],
+          x: item.actorX,
+          y: item.actorY,
+          scale: item.actorScale,
+          action: item.actorAction,
+          imageName: item.imageName || '',
+          props: Array.isArray(item.props) ? item.props.map((p) => ({ ...p, imageObj: null })) : [],
+          imageObj: null,
+          voiceUrl: null,
+          voiceName: ''
+        }));
+
+        hydrateSceneImages(hydrated);
+        scenes = hydrated;
+        activeIndex = 0;
+        saveScenesToStorage();
+        selectScene(0);
+        if (typeof refreshActorSelect === 'function') refreshActorSelect();
+        statusMsg.textContent = `✅ सर्वर से प्रोजेक्ट "${cfg.projectId}" के ${scenes.length} सीन लोड हो गए।`;
+        return hydrated;
+      } catch (err) {
+        console.error('Server load error:', err);
+        if (!silent) statusMsg.textContent = `⚠️ सर्वर लोड विफल: ${err.message}`;
+        return null;
+      }
+    }
+
+    // localStorage में सीन ऑटो-सेव करना
+    function saveScenesToStorage() {
+      try {
+        const serializable = scenes.map((sc) => ({
+          title: sc.title,
+          character: sc.character || '',
+          dialogue: sc.dialogue,
+          effect: sc.effect,
+          duration: sc.duration,
+          textPos: sc.textPos,
+          charFontSize: sc.charFontSize || 15,
+          charColor: sc.charColor || '#f59e0b',
+          dialogueFontSize: sc.dialogueFontSize || 18,
+          dialogueColor: sc.dialogueColor || '#ffffff',
+          imageData: sc.imageData || null,
+          backgroundData: sc.backgroundData || null,
+          multiImages: (sc.multiImages || []).map(item => ({ dataUrl: item.dataUrl, name: item.name, x:item.x, y:item.y, scale:item.scale, action:item.action, dialogue:item.dialogue, mouthX:item.mouthX, mouthY:item.mouthY, mouthSize:item.mouthSize })),
+          mouthX: sc.mouthX, mouthY: sc.mouthY, mouthSize: sc.mouthSize,
+          actorX:sc.x, actorY:sc.y, actorScale:sc.scale, actorAction:sc.action, actorDialogue:sc.dialogue,
+          imageName: sc.imageName || '',
+          props: (sc.props || []).map(p => ({...p, imageObj: undefined}))
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+        autoSaveBadge.textContent = '💾 सेव हो गया';
+        setTimeout(() => {
+          autoSaveBadge.textContent = '💾 ऑटो-सेव सक्रिय';
+        }, 1200);
+      } catch (err) {
+        console.warn('LocalStorage save error:', err);
+        autoSaveBadge.textContent = '⚠️ स्टोरेज पूर्ण';
+        statusMsg.textContent = 'फ़ोटो अधिक होने के कारण स्टोरेज भर गया है। कुछ सीन कम करें या छोटी फ़ोटो लगाएं।';
+      }
+    }
+
+    // localStorage से सीन लोड करना
+    function loadScenesFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultScenes();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) return getDefaultScenes();
+        const hydrated = parsed.map((item, i) => ({
+          title: item.title || `सीन ${i + 1}`,
+          character: item.character || '',
+          dialogue: item.dialogue || '',
+          effect: item.effect || 'none',
+          duration: Number(item.duration) > 0 ? Number(item.duration) : 5,
+          textPos: item.textPos || 'bottom',
+          charFontSize: Number(item.charFontSize) || 15,
+          charColor: item.charColor || '#f59e0b',
+          dialogueFontSize: Number(item.dialogueFontSize) || 18,
+          dialogueColor: item.dialogueColor || '#ffffff',
+          imageData: item.imageData || null,
+          backgroundData: item.backgroundData || null,
+          backgroundObj: null,
+          multiImages: Array.isArray(item.multiImages) ? item.multiImages.map(x => ({...x, dataUrl:x.dataUrl, name:x.name || 'किरदार', imageObj:null})) : [],
+          x:item.actorX, y:item.actorY, scale:item.actorScale, action:item.actorAction, mouthX:item.mouthX, mouthY:item.mouthY, mouthSize:item.mouthSize,
+          imageName: item.imageName || '',
+          props: Array.isArray(item.props) ? item.props.map(p => ({...p, imageObj: null})) : [],
+          imageObj: null,
+          voiceUrl: null,
+          voiceName: ''
+        }));
+        hydrateSceneImages(hydrated);
+        return hydrated;
+      } catch (err) {
+        console.warn('LocalStorage load error:', err);
+        return getDefaultScenes();
+      }
+    }
+
+    // सीन लिस्ट UI अपडेट करना
+    function renderSceneList() {
+      sceneListContainer.innerHTML = '';
+      sceneCountBadge.textContent = `कुल सीन: ${scenes.length}`;
+
+      scenes.forEach((sc, idx) => {
+        const div = document.createElement('div');
+        div.className = `scene-item ${idx === activeIndex ? 'active' : ''}`;
+
+        const charTag = sc.character ? `[🎭 ${sc.character}] ` : '';
+        const voiceTag = sc.voiceUrl ? ' | 🎙️ वॉइस' : '';
+
+        const info = document.createElement('div');
+        info.className = 'scene-item-info';
+        info.innerHTML = `
+          <div class="scene-item-title">${idx + 1}. ${sc.title || 'बिना नाम का सीन'} (${sc.duration}s)</div>
+          <div class="scene-item-sub">${charTag}${sc.dialogue || 'कोई डायलॉग नहीं'} | इफ़ेक्ट: ${sc.effect}${voiceTag}</div>
+        `;
+        info.onclick = () => selectScene(idx);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn btn-danger btn-sm';
+        delBtn.textContent = '🗑️';
+        delBtn.title = 'सीन हटाएं';
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (scenes.length <= 1) {
+            statusMsg.textContent = 'कम से कम 1 सीन होना ज़रूरी है।';
+            return;
+          }
+          if (sc.voiceUrl) URL.revokeObjectURL(sc.voiceUrl);
+          scenes.splice(idx, 1);
+          if (activeIndex >= scenes.length) activeIndex = scenes.length - 1;
+          saveScenesToStorage();
+          selectScene(activeIndex);
+        };
+
+        div.appendChild(info);
+        div.appendChild(delBtn);
+        sceneListContainer.appendChild(div);
+      });
+    }
+
+    // किसी सीन को चुनकर एडिटर में लोड करना
+    function selectScene(index) {
+      activeIndex = index;
+      window.selectedPropIndex = -1;
+      const sc = scenes[activeIndex];
+      editingHeader.textContent = `✏️ सीन ${activeIndex + 1} संपादित करें`;
+      sceneTitleInput.value = sc.title;
+      characterNameInput.value = sc.character || '';
+      sceneDurationInput.value = sc.duration;
+      dialogueInput.value = sc.dialogue;
+      textPosSelect.value = sc.textPos;
+
+      // फ़ॉन्ट आकार और रंग मान सेट करना
+      charFontSizeSelect.value = String(sc.charFontSize || 15);
+      charColorPicker.value = sc.charColor || '#f59e0b';
+      dialogueFontSizeSelect.value = String(sc.dialogueFontSize || 18);
+      dialogueColorPicker.value = sc.dialogueColor || '#ffffff';
+
+      photoInput.value = '';
+      backgroundInput.value = '';
+      multiPhotoInput.value = '';
+      renderBackgroundPreview(sc);
+      renderMultiPhotoPreview(sc);
+      setBackgroundRemovalBusy(false);
+      photoStatus.textContent = (sc.multiImages && sc.multiImages.length) ? `कुल ${sc.multiImages.length} अतिरिक्त किरदार फ़ोटो जुड़ी हैं` : (sc.imageName
+        ? `चयनित फ़ोटो: ${sc.imageName} (ऑटो-सेव)`
+        : 'इस सीन के लिए फ़ोटो चुनें (JPG / PNG — कम्प्रेस होकर अपने आप सेव होगी)');
+
+      // सीन वॉइसओवर UI अपडेट
+      sceneAudioInput.value = '';
+      if (sc.voiceUrl) {
+        sceneAudioStatus.textContent = `🎙️ सीन वॉइसओवर तैयार: ${sc.voiceName}`;
+        sceneAudioPreview.src = sc.voiceUrl;
+        sceneAudioPreview.style.display = 'block';
+        clearSceneAudioBtn.style.display = 'inline-flex';
+      } else {
+        sceneAudioStatus.textContent = 'इस सीन के डायलॉग की आवाज़ (MP3 / WAV / M4A) चुनें।';
+        sceneAudioPreview.pause();
+        sceneAudioPreview.removeAttribute('src');
+        sceneAudioPreview.style.display = 'none';
+        clearSceneAudioBtn.style.display = 'none';
+      }
+
+      effectCards.forEach((c) => {
+        c.classList.toggle('active', c.dataset.effect === sc.effect);
+      });
+
+      renderSceneList();
+      if (typeof refreshActorSelect === 'function') refreshActorSelect();
+    }
+
+    // नया सीन जोड़ना (वर्तमान सीन की फ़ॉन्ट/रंग सेटिंग्स के साथ)
+    addSceneBtn.addEventListener('click', () => {
+      const current = scenes[activeIndex] || getDefaultScenes()[0];
+      const nextNum = scenes.length + 1;
+      scenes.push({
+        title: `सीन ${nextNum}: नया दृश्य`,
+        character: '',
+        dialogue: 'यहाँ अगले सीन का डायलॉग लिखें...',
+        effect: 'none',
+        duration: 5,
+        textPos: current.textPos || 'bottom',
+        charFontSize: current.charFontSize || 15,
+        charColor: current.charColor || '#f59e0b',
+        dialogueFontSize: current.dialogueFontSize || 18,
+        dialogueColor: current.dialogueColor || '#ffffff',
+        imageData: null,
+        backgroundData: null,
+        backgroundObj: null,
+        multiImages: [],
+        imageName: '',
+        imageObj: null,
+        voiceUrl: null,
+        voiceName: ''
+      });
+      saveScenesToStorage();
+      selectScene(scenes.length - 1);
+      statusMsg.textContent = `सीन ${nextNum} जोड़ा गया और सेव किया गया।`;
+    });
+
+    // सेव किए गए सीन रीसेट करना
+    resetSavedBtn.addEventListener('click', () => {
+      scenes.forEach((s) => {
+        if (s.voiceUrl) URL.revokeObjectURL(s.voiceUrl);
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      scenes = getDefaultScenes();
+      activeIndex = 0;
+      selectScene(0);
+      statusMsg.textContent = 'सभी सेव किए गए सीन डिफ़ॉल्ट पर रीसेट कर दिए गए हैं।';
+    });
+
+    // पूरे HTML ऐप को एक क्लिक में फ़ाइल के रूप में डाउनलोड करना
+    downloadAppBtn.addEventListener('click', () => {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const tempLink = document.createElement('a');
+        tempLink.href = url;
+        tempLink.download = 'ldr-story-drama-studio.html';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        statusMsg.textContent = 'ऐप की HTML फ़ाइल (ldr-story-drama-studio.html) डाउनलोड शुरू हो गई है।';
+      } catch (err) {
+        console.error('HTML download error:', err);
+        statusMsg.textContent = 'HTML फ़ाइल डाउनलोड करने में समस्या आई।';
+      }
+    });
+
+    // टेक्स्ट और समय बदलावों को ऑटो-सेव करना
+    sceneTitleInput.addEventListener('input', () => {
+      scenes[activeIndex].title = sceneTitleInput.value;
+      saveScenesToStorage();
+      renderSceneList();
+    });
+
+    characterNameInput.addEventListener('input', () => {
+      scenes[activeIndex].character = characterNameInput.value;
+      saveScenesToStorage();
+      renderSceneList();
+    });
+
+    sceneDurationInput.addEventListener('input', () => {
+      const val = parseInt(sceneDurationInput.value, 10);
+      scenes[activeIndex].duration = val > 0 ? val : 5;
+      saveScenesToStorage();
+      renderSceneList();
+    });
+
+    dialogueInput.addEventListener('input', () => {
+      scenes[activeIndex].dialogue = dialogueInput.value;
+      saveScenesToStorage();
+      renderSceneList();
+    });
+
+    textPosSelect.addEventListener('change', () => {
+      scenes[activeIndex].textPos = textPosSelect.value;
+      saveScenesToStorage();
+    });
+
+    // किरदार और डायलॉग के फ़ॉन्ट आकार एवं रंग अपडेट करना
+    charFontSizeSelect.addEventListener('change', () => {
+      scenes[activeIndex].charFontSize = parseInt(charFontSizeSelect.value, 10) || 15;
+      saveScenesToStorage();
+    });
+
+    charColorPicker.addEventListener('input', () => {
+      scenes[activeIndex].charColor = charColorPicker.value;
+      saveScenesToStorage();
+    });
+
+    charColorSwatches.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const col = btn.dataset.color;
+        charColorPicker.value = col;
+        scenes[activeIndex].charColor = col;
+        saveScenesToStorage();
+      });
+    });
+
+    dialogueFontSizeSelect.addEventListener('change', () => {
+      scenes[activeIndex].dialogueFontSize = parseInt(dialogueFontSizeSelect.value, 10) || 18;
+      saveScenesToStorage();
+    });
+
+    dialogueColorPicker.addEventListener('input', () => {
+      scenes[activeIndex].dialogueColor = dialogueColorPicker.value;
+      saveScenesToStorage();
+    });
+
+    dialogueColorSwatches.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const col = btn.dataset.color;
+        dialogueColorPicker.value = col;
+        scenes[activeIndex].dialogueColor = col;
+        saveScenesToStorage();
+      });
+    });
+
+    // सभी सीन पर एक साथ वर्तमान सीन के फ़ॉन्ट आकार और रंग लागू करना
+    applyStyleAllBtn.addEventListener('click', () => {
+      const curr = scenes[activeIndex];
+      scenes.forEach((sc) => {
+        sc.charFontSize = curr.charFontSize;
+        sc.charColor = curr.charColor;
+        sc.dialogueFontSize = curr.dialogueFontSize;
+        sc.dialogueColor = curr.dialogueColor;
+      });
+      saveScenesToStorage();
+      statusMsg.textContent = 'सभी सीन पर यही फ़ॉन्ट आकार और रंग लागू कर दिए गए हैं।';
+    });
+
+    // इफ़ेक्ट कार्ड चुनना
+    effectCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        effectCards.forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        scenes[activeIndex].effect = card.dataset.effect;
+        saveScenesToStorage();
+        renderSceneList();
+      });
+    });
+
+    function renderBackgroundPreview(scene) {
+      backgroundPreview.innerHTML = '';
+      if (!scene.backgroundData) return;
+      const img = document.createElement('img');
+      img.src = scene.backgroundData; img.alt = 'सीन बैकग्राउंड';
+      img.style.cssText = 'width:100%;max-width:260px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #64748b';
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'btn btn-outline btn-sm'; remove.textContent = 'बैकग्राउंड हटाएँ';
+      remove.style.marginLeft = '8px';
+      remove.onclick = () => { const sc = scenes[activeIndex]; sc.backgroundData = null; sc.backgroundObj = null; renderBackgroundPreview(sc); saveScenesToStorage(); statusMsg.textContent = 'इस सीन का बैकग्राउंड हटा दिया गया।'; };
+      backgroundPreview.append(img, remove);
+    }
+
+    backgroundInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      photoStatus.textContent = 'बैकग्राउंड फोटो प्रोसेस हो रही है...';
+      try {
+        const result = await compressImageFile(file, 1280, 0.78);
+        const sc = scenes[activeIndex];
+        sc.backgroundData = result.dataUrl; sc.backgroundObj = result.imageObj;
+        renderBackgroundPreview(sc); saveScenesToStorage();
+        photoStatus.textContent = `✅ बैकग्राउंड लग गया: ${file.name}`;
+        statusMsg.textContent = 'अब किरदारों की फोटो इस बैकग्राउंड के ऊपर दिखाई देंगी।';
+      } catch (err) { console.error(err); photoStatus.textContent = 'बैकग्राउंड लोड नहीं हुआ। दूसरी फोटो चुनें।'; }
+    });
+
+    // AI Background Removal: मॉडल ब्राउज़र में चलता है; फोटो किसी remove.bg API को नहीं भेजी जाती।
+    async function getBackgroundRemovalFunction() {
+      if (!backgroundRemovalModulePromise) {
+        backgroundRemovalModulePromise = import('https://esm.sh/@imgly/background-removal@1.7.0?bundle')
+          .then(mod => mod.default || mod.removeBackground)
+          .then(fn => {
+            if (typeof fn !== 'function') throw new Error('AI Background Removal मॉड्यूल लोड नहीं हुआ।');
+            return fn;
+          });
+      }
+      return backgroundRemovalModulePromise;
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(',');
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+      const binary = atob(parts[1]);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+
+    async function transparentPngDataUrl(blob, maxWidth = 760) {
+      const sourceUrl = URL.createObjectURL(blob);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = reject;
+          image.src = sourceUrl;
+        });
+        const scale = Math.min(1, maxWidth / img.width);
+        const out = document.createElement('canvas');
+        out.width = Math.max(1, Math.round(img.width * scale));
+        out.height = Math.max(1, Math.round(img.height * scale));
+        const outCtx = out.getContext('2d');
+        outCtx.clearRect(0, 0, out.width, out.height);
+        outCtx.drawImage(img, 0, 0, out.width, out.height);
+        return out.toDataURL('image/png'); // PNG पारदर्शिता सुरक्षित रखता है; JPEG नहीं।
+      } finally {
+        URL.revokeObjectURL(sourceUrl);
+      }
+    }
+
+    async function removeBackgroundFromDataUrl(dataUrl) {
+      const removeBackground = await getBackgroundRemovalFunction();
+      const inputBlob = dataUrlToBlob(dataUrl);
+      const resultBlob = await removeBackground(inputBlob, {
+        model: 'isnet_quint8',
+        output: { format: 'image/png', quality: 0.9 }
+      });
+      return transparentPngDataUrl(resultBlob, 760);
+    }
+
+    function setBackgroundRemovalBusy(busy) {
+      backgroundRemovalBusy = busy;
+      removeMainBgBtn.disabled = busy || !scenes[activeIndex]?.imageData;
+      removeMainBgBtn.style.opacity = removeMainBgBtn.disabled ? '0.55' : '1';
+    }
+
+    async function removeMainPhotoBackground() {
+      const scene = scenes[activeIndex];
+      if (!scene?.imageData || backgroundRemovalBusy) {
+        photoStatus.textContent = 'पहले मुख्य किरदार की फोटो जोड़ें।';
+        return;
+      }
+      setBackgroundRemovalBusy(true);
+      removeMainBgBtn.textContent = '⏳ AI बैकग्राउंड हटा रहा है...';
+      photoStatus.textContent = 'AI मॉडल पहली बार डाउनलोड हो सकता है। कृपया ऐप बंद न करें...';
+      try {
+        const pngDataUrl = await removeBackgroundFromDataUrl(scene.imageData);
+        const imageObj = await new Promise((resolve, reject) => {
+          const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = pngDataUrl;
+        });
+        scene.imageData = pngDataUrl;
+        scene.imageObj = imageObj;
+        scene.imageName = (scene.imageName || 'किरदार') + ' (बैकग्राउंड हटाया)';
+        saveScenesToStorage();
+        photoStatus.textContent = '✅ मुख्य किरदार का बैकग्राउंड हट गया। पारदर्शी PNG सेव हो गई।';
+        statusMsg.textContent = 'अब मुख्य किरदार महल/गाँव के बैकग्राउंड के ऊपर साफ़ दिखाई देगा।';
+      } catch (err) {
+        console.error('Background removal error:', err);
+        photoStatus.textContent = `बैकग्राउंड नहीं हट पाया: ${err.message || err}. इंटरनेट चालू रखें और Chrome में फ़ाइल खोलकर फिर कोशिश करें।`;
+      } finally {
+        removeMainBgBtn.textContent = '✂️ मुख्य किरदार का बैकग्राउंड हटाएँ';
+        setBackgroundRemovalBusy(false);
+      }
+    }
+
+    removeMainBgBtn.addEventListener('click', removeMainPhotoBackground);
+
+    async function removeMultiPhotoBackground(index, button) {
+      const scene = scenes[activeIndex];
+      const item = scene?.multiImages?.[index];
+      if (!item || backgroundRemovalBusy) return;
+      setBackgroundRemovalBusy(true);
+      button.disabled = true;
+      const oldText = button.textContent;
+      button.textContent = '⏳ हट रहा है...';
+      photoStatus.textContent = `${item.name || 'किरदार'} का AI बैकग्राउंड हटाया जा रहा है...`;
+      try {
+        const pngDataUrl = await removeBackgroundFromDataUrl(item.dataUrl);
+        item.dataUrl = pngDataUrl;
+        item.imageObj = await new Promise((resolve, reject) => {
+          const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = pngDataUrl;
+        });
+        item.name = (item.name || `किरदार ${index + 1}`).replace(' (बैकग्राउंड हटाया)', '') + ' (बैकग्राउंड हटाया)';
+        saveScenesToStorage();
+        renderMultiPhotoPreview(scene);
+        if (typeof refreshActorSelect === 'function') refreshActorSelect();
+        photoStatus.textContent = `✅ ${item.name} की फोटो अब पारदर्शी PNG है।`;
+      } catch (err) {
+        console.error('Multi-photo background removal error:', err);
+        photoStatus.textContent = `बैकग्राउंड नहीं हट पाया: ${err.message || err}. इंटरनेट और Chrome की जाँच करें।`;
+        button.disabled = false;
+        button.textContent = oldText;
+      } finally {
+        setBackgroundRemovalBusy(false);
+      }
+    }
+
+    function renderMultiPhotoPreview(scene) {
+      multiPhotoPreview.innerHTML = '';
+      (scene.multiImages || []).forEach((item, index) => {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'width:76px;text-align:center;font-size:11px;color:#cbd5e1';
+        const img = document.createElement('img');
+        img.src = item.dataUrl; img.alt = item.name || `किरदार ${index+1}`;
+        img.style.cssText = 'width:70px;height:70px;object-fit:cover;border-radius:8px;border:1px solid #64748b';
+        const caption = document.createElement('div'); caption.textContent = item.name || `किरदार ${index+1}`;
+        const removeBg = document.createElement('button');
+        removeBg.type = 'button'; removeBg.className = 'btn btn-success btn-sm';
+        removeBg.textContent = item.name && item.name.includes('(बैकग्राउंड हटाया)') ? '✅ हट चुका' : '✂️ बैकग्राउंड हटाएँ';
+        removeBg.style.cssText = 'font-size:10px;padding:5px 6px;margin-top:5px;width:100%';
+        removeBg.disabled = !!(item.name && item.name.includes('(बैकग्राउंड हटाया)'));
+        removeBg.addEventListener('click', () => removeMultiPhotoBackground(index, removeBg));
+        wrap.append(img, caption, removeBg); multiPhotoPreview.appendChild(wrap);
+      });
+    }
+
+    multiPhotoInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const scene = scenes[activeIndex];
+      photoStatus.textContent = `${files.length} फ़ोटो प्रोसेस हो रही हैं...`;
+      try {
+        const added = [];
+        for (const file of files) {
+          const result = await compressImageFile(file, 700, 0.68);
+          added.push({ dataUrl: result.dataUrl, name: file.name, imageObj: result.imageObj });
+        }
+        scene.multiImages = [...(scene.multiImages || []), ...added];
+        renderMultiPhotoPreview(scene);
+        photoStatus.textContent = `✅ कुल ${scene.multiImages.length} अतिरिक्त किरदार फ़ोटो जुड़ीं।`;
+        saveScenesToStorage();
+        statusMsg.textContent = `सीन ${activeIndex + 1} में ${added.length} नई किरदार फ़ोटो जुड़ गईं।`;
+      } catch (err) {
+        console.error(err); photoStatus.textContent = 'कुछ फ़ोटो लोड नहीं हुईं। छोटी JPG/PNG फ़ोटो से प्रयास करें।';
+      }
+    });
+
+    // फ़ोटो अपलोड और कम्प्रेस करके सेव करना
+    photoInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      photoStatus.textContent = 'फ़ोटो प्रोसेस और सेव हो रही है...';
+      try {
+        const { dataUrl, imageObj } = await compressImageFile(file);
+        scenes[activeIndex].imageData = dataUrl;
+        scenes[activeIndex].imageName = file.name;
+        scenes[activeIndex].imageObj = imageObj;
+        setBackgroundRemovalBusy(false);
+        photoStatus.textContent = `चयनित फ़ोटो: ${file.name} (ऑटो-सेव)`;
+        saveScenesToStorage();
+        if (typeof refreshActorSelect === 'function') refreshActorSelect();
+        statusMsg.textContent = `सीन ${activeIndex + 1} की फ़ोटो सेव हो गई है।`;
+      } catch (err) {
+        console.error('Image upload error:', err);
+        photoStatus.textContent = 'फ़ोटो लोड करने में समस्या आई। दूसरी फ़ोटो चुनें।';
+      }
+    });
+
+    // हर सीन का अलग वॉइसओवर अपलोड करना
+    sceneAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (scenes[activeIndex].voiceUrl) {
+        URL.revokeObjectURL(scenes[activeIndex].voiceUrl);
+      }
+      const url = URL.createObjectURL(file);
+      scenes[activeIndex].voiceUrl = url;
+      scenes[activeIndex].voiceName = file.name;
+
+      sceneAudioStatus.textContent = `🎙️ सीन वॉइसओवर तैयार: ${file.name}`;
+      sceneAudioPreview.src = url;
+      sceneAudioPreview.style.display = 'block';
+      clearSceneAudioBtn.style.display = 'inline-flex';
+      renderSceneList();
+      statusMsg.textContent = `सीन ${activeIndex + 1} में वॉइसओवर जोड़ दिया गया है।`;
+    });
+
+    // सीन का वॉइसओवर हटाना
+    clearSceneAudioBtn.addEventListener('click', () => {
+      if (scenes[activeIndex].voiceUrl) {
+        URL.revokeObjectURL(scenes[activeIndex].voiceUrl);
+      }
+      scenes[activeIndex].voiceUrl = null;
+      scenes[activeIndex].voiceName = '';
+      selectScene(activeIndex);
+      statusMsg.textContent = `सीन ${activeIndex + 1} का वॉइसओवर हटा दिया गया है।`;
+    });
+
+    // वॉइसओवर वॉल्यूम कंट्रोल (लाइव और रिकॉर्डिंग दोनों के लिए)
+    function applyVoiceVolume(pct) {
+      const vol = Math.max(0, Math.min(1, pct / 100));
+      voiceVolumeVal.textContent = `${pct}%`;
+      activeVoicePlayer.volume = vol;
+      sceneAudioPreview.volume = vol;
+      if (voiceGainNode) {
+        voiceGainNode.gain.value = vol;
+      }
+    }
+
+    voiceVolumeRange.addEventListener('input', () => {
+      applyVoiceVolume(parseInt(voiceVolumeRange.value, 10));
+    });
+
+    // ग्लोबल बैकग्राउंड म्यूज़िक अपलोड और वॉल्यूम कंट्रोल (लाइव और रिकॉर्डिंग दोनों के लिए)
+    function applyBgVolume(pct) {
+      const vol = Math.max(0, Math.min(1, pct / 100));
+      bgVolumeVal.textContent = `${pct}%`;
+      bgAudioPlayer.volume = vol;
+      if (bgGainNode) {
+        bgGainNode.gain.value = vol;
+      }
+    }
+
+    applyBgVolume(35);
+    bgVolumeRange.addEventListener('input', () => {
+      applyBgVolume(parseInt(bgVolumeRange.value, 10));
+    });
+
+    bgAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgAudioPlayer.src = url;
+      bgAudioStatus.textContent = `🎵 बैकग्राउंड म्यूज़िक तैयार: ${file.name}`;
+      clearBgAudioBtn.style.display = 'inline-flex';
+    });
+
+    clearBgAudioBtn.addEventListener('click', () => {
+      bgAudioPlayer.pause();
+      bgAudioPlayer.removeAttribute('src');
+      bgAudioInput.value = '';
+      bgAudioStatus.textContent = 'यह म्यूज़िक पूरी कहानी के दौरान हल्की आवाज़ में पीछे चलेगा।';
+      clearBgAudioBtn.style.display = 'none';
+    });
+
+    // वॉइसओवर के लिए Web Audio Analyser जोड़ना ताकि लाइव प्रीव्यू और रिकॉर्डिंग दोनों में होंठ हिलें
+    function initVoiceAnalyser() {
+      try {
+        ensureMixedAudioStream();
+      } catch (e) {
+        console.warn('AudioContext init warning:', e);
+      }
+    }
+
+    function getLiveLipOpenness(actor, sc, entryMain) {
+      if (!window.ldrLipSyncEnabled) return 0;
+      const now = performance.now();
+      const actorName = (actor.name || (entryMain ? (sc.character || '') : '')).trim().toLowerCase();
+      const ttsSpeaker = (window.ldrTtsSpeakerName || '').trim().toLowerCase();
+
+      // 1. टेस्ट बटन या ब्राउज़र TTS बोल रहा हो
+      if (now < window.ldrLipTestUntil) {
+        return Math.max(0.15, Math.abs(Math.sin(frameCount * 0.28)) * 0.85);
+      }
+      if (window.ldrTtsSpeaking) {
+        const matchesSpeaker = !ttsSpeaker || (actorName && (actorName.includes(ttsSpeaker) || ttsSpeaker.includes(actorName))) || (entryMain && window.ldrSelectedActorIndex <= 0);
+        if (matchesSpeaker) {
+          const wave = Math.abs(Math.sin(frameCount * 0.32) * 0.65 + Math.sin(frameCount * 0.19) * 0.35);
+          return Math.min(1, Math.max(0.12, wave));
+        }
+      }
+
+      // 2. सीन का वॉइसओवर ऑडियो चल रहा हो
+      const isVoicePlaying = !activeVoicePlayer.paused && !activeVoicePlayer.ended && activeVoicePlayer.currentTime > 0;
+      const isPreviewPlaying = !sceneAudioPreview.paused && !sceneAudioPreview.ended && sceneAudioPreview.currentTime > 0;
+      if (isVoicePlaying || isPreviewPlaying) {
+        const isTargetActor = (window.ldrSelectedActorIndex >= 0)
+          ? (window.ldrCurrentActorDrawIndex === window.ldrSelectedActorIndex)
+          : entryMain;
+        if (isTargetActor) {
+          if (voiceAnalyserNode && voiceFreqData) {
+            voiceAnalyserNode.getByteFrequencyData(voiceFreqData);
+            let sum = 0;
+            const bins = Math.min(32, voiceFreqData.length);
+            for (let k = 2; k < bins; k++) sum += voiceFreqData[k];
+            const avg = sum / Math.max(1, bins - 2);
+            if (avg > 8) return Math.min(1, (avg - 8) / 85);
+          }
+          // फ़ॉलबैक वेव यदि ऑडियो चल रहा हो
+          return Math.max(0.15, Math.abs(Math.sin(frameCount * 0.3)) * 0.8);
+        }
+      }
+
+      // 3. यदि किरदार का एक्शन 'talk' सेट है तो प्राकृतिक संवाद गति
+      if ((actor.action || 'stand') === 'talk') {
+        const talkPulse = Math.sin(frameCount * 0.24) * Math.sin(frameCount * 0.09);
+        return talkPulse > 0.1 ? Math.min(0.85, talkPulse) : 0.06;
+      }
+
+      return 0;
+    }
+
+    function drawRealisticMouth(ctx, cx, cy, scaleUnit, openness) {
+      if (openness <= 0.03) return;
+      const mw = Math.max(10, 18 * scaleUnit);
+      const mh = Math.max(3, (3 + openness * 13) * scaleUnit);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // मुँह का अंदरूनी गहरा हिस्सा
+      ctx.beginPath();
+      ctx.ellipse(0, 0, mw * 0.52, mh * 0.55, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#3b0a0a';
+      ctx.fill();
+
+      // ऊपरी दाँतों की हल्की झलक (जब मुँह ज़्यादा खुले)
+      if (openness > 0.35) {
+        ctx.beginPath();
+        ctx.ellipse(0, -mh * 0.22, mw * 0.38, mh * 0.18, 0, 0, Math.PI);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+      }
+
+      // जीभ की हल्की झलक
+      if (openness > 0.45) {
+        ctx.beginPath();
+        ctx.ellipse(0, mh * 0.26, mw * 0.32, mh * 0.22, 0, Math.PI, Math.PI * 2);
+        ctx.fillStyle = '#e11d48';
+        ctx.fill();
+      }
+
+      // ऊपरी व निचले होंठ की आउटलाइन
+      ctx.beginPath();
+      ctx.ellipse(0, 0, mw * 0.56, mh * 0.62, 0, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.4, 2 * scaleUnit);
+      ctx.strokeStyle = '#9f1239';
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // सीन बदलते समय उस सीन का वॉइसओवर चलाना
+    function playVoiceForScene(sc) {
+      activeVoicePlayer.pause();
+      activeVoicePlayer.currentTime = 0;
+      if (sc && sc.voiceUrl) {
+        initVoiceAnalyser();
+        activeVoicePlayer.src = sc.voiceUrl;
+        activeVoicePlayer.play().catch((err) => {
+          console.warn('Scene voice playback warning:', err);
+        });
+      }
+    }
+
+    // पूरी कहानी सीक्वेंस में चलाना
+    function startSequence(startIdx = 0) {
+      clearTimeout(sequenceTimer);
+      isSequencePlaying = true;
+      selectScene(startIdx);
+
+      if (bgAudioPlayer.src) {
+        bgAudioPlayer.play().catch(() => {});
+      }
+
+      const playStep = (idx) => {
+        if (!isSequencePlaying) return;
+        if (idx >= scenes.length) {
+          isSequencePlaying = false;
+          activeVoicePlayer.pause();
+          if (!bgAudioPlayer.paused) bgAudioPlayer.pause();
+          statusMsg.textContent = 'पूरी कहानी समाप्त हो गई है।';
+          if (isRecording) stopRecording();
+          return;
+        }
+        selectScene(idx);
+        const currentScene = scenes[idx];
+        playVoiceForScene(currentScene);
+
+        const charNote = currentScene.character ? ` (${currentScene.character})` : '';
+        statusMsg.textContent = `चल रहा है: सीन ${idx + 1} / ${scenes.length}${charNote}`;
+
+        const ms = (currentScene.duration || 5) * 1000;
+        sequenceTimer = setTimeout(() => playStep(idx + 1), ms);
+      };
+
+      playStep(startIdx);
+    }
+
+    playFullDramaBtn.addEventListener('click', () => {
+      if (bgAudioPlayer.src) bgAudioPlayer.currentTime = 0;
+      startSequence(0);
+    });
+
+    stopDramaBtn.addEventListener('click', () => {
+      isSequencePlaying = false;
+      clearTimeout(sequenceTimer);
+      activeVoicePlayer.pause();
+      if (!bgAudioPlayer.paused) bgAudioPlayer.pause();
+      statusMsg.textContent = 'प्रीव्यू रोक दिया गया है।';
+    });
+
+    // डायलॉग टेक्स्ट को पंक्तियों में बाँटना (ताकि बॉक्स की ऊँचाई फ़ॉन्ट साइज़ के हिसाब से समायोजित हो सके)
+    function getWrappedLines(text, maxWidth) {
+      const words = text.split(/\s+/);
+      let line = '';
+      const lines = [];
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          lines.push(line.trim());
+          line = words[i] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      return lines.slice(0, 3);
+    }
+
+    // मुख्य एनीमेशन और रेंडर लूप
+    function renderFrame() {
+      frameCount++;
+      const sc = scenes[activeIndex] || getDefaultScenes()[0];
+
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // फ़िल्टर इफ़ेक्ट्स
+      let filterStr = 'none';
+      if (sc.effect === 'vintage') filterStr = 'sepia(85%) contrast(108%)';
+      if (sc.effect === 'cinema') filterStr = 'brightness(72%) contrast(125%) saturate(85%)';
+      if (sc.effect === 'pulse') {
+        const glow = 100 + Math.sin(frameCount * 0.08) * 18;
+        filterStr = `brightness(${glow}%) contrast(110%)`;
+      }
+      ctx.filter = filterStr;
+
+      // ज़ूम और शेक कैलकुलेशन
+      let scale = window.ldrCameraZoom || 1;
+      let offsetX = window.ldrCameraOffsetX || 0;
+      let offsetY = window.ldrCameraOffsetY || 0;
+
+      if (sc.effect === 'zoom') {
+        scale = 1 + Math.sin(frameCount * 0.03) * 0.08;
+      } else if (sc.effect === 'shake') {
+        offsetX = (Math.random() - 0.5) * 8;
+        offsetY = (Math.random() - 0.5) * 8;
+      }
+
+      ctx.translate(canvas.width / 2 + offsetX, canvas.height / 2 + offsetY);
+      ctx.scale(scale, scale);
+      ctx.translate(-canvas.width / 2, -canvas.height / 2);
+
+      // पहले चुना हुआ बैकग्राउंड पूरे फ्रेम में लगाएँ
+      const bgImage = sc.backgroundObj && sc.backgroundObj.complete ? sc.backgroundObj : null;
+      if (bgImage) {
+        const ratio = Math.max(canvas.width / bgImage.width, canvas.height / bgImage.height);
+        const w = bgImage.width * ratio, h = bgImage.height * ratio;
+        ctx.drawImage(bgImage, (canvas.width-w)/2, (canvas.height-h)/2, w, h);
+      }
+
+      if (!bgImage) {
+        const stageGrad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+        stageGrad.addColorStop(0,'#334155'); stageGrad.addColorStop(1,'#0f172a');
+        ctx.fillStyle=stageGrad; ctx.fillRect(0,0,canvas.width,canvas.height);
+      }
+      // किरदारों को अलग-अलग पोजिशन पर दिखाएँ; टच करके चुना/खींचा जा सकता है।
+      const actorImages = [
+        ...(sc.imageObj && sc.imageObj.complete ? [{img:sc.imageObj, actor:sc, main:true, index:0}] : []),
+        ...(sc.multiImages || []).filter(item => item.imageObj && item.imageObj.complete).map((item,i) => ({img:item.imageObj, actor:item, main:false, index:i+1}))
+      ];
+      const count = actorImages.length;
+      actorImages.forEach((entry, i) => {
+        const im = entry.img, actor = entry.actor;
+        const defaultX = count <= 1 ? 0.5 : 0.12 + (i * (0.76 / Math.max(1,count-1)));
+        const xCenter = Number.isFinite(Number(actor.x)) ? Number(actor.x) : defaultX;
+        const baseScale = Number(actor.scale) > 0 ? Number(actor.scale) : 1;
+        const action = actor.action || 'stand';
+        const walk = action === 'walk' ? Math.sin(frameCount * 0.12 + i) * 9 : 0;
+        const bob = action === 'walk' ? Math.abs(Math.sin(frameCount * 0.12 + i)) * 3 : (action === 'talk' ? Math.sin(frameCount * 0.08+i)*2 : 0);
+        const sway = action === 'eat' ? Math.sin(frameCount * 0.09+i)*2 : Math.sin(frameCount * 0.025+i)*1.2;
+        const maxW = Math.min(canvas.width / Math.max(1,count) * 0.82, canvas.width * 0.36) * baseScale;
+        const maxH = canvas.height * (action === 'sit' ? 0.62 : 0.82) * baseScale;
+        const fit = Math.min(maxW / im.width, maxH / im.height);
+        const w = im.width * fit, h = im.height * fit;
+        const x = xCenter * canvas.width - w/2 + walk;
+        const y = canvas.height - h - 8 + bob + (action === 'sit' ? canvas.height*0.12 : 0);
+        window.ldrCurrentActorDrawIndex = i;
+        const lipOpen = getLiveLipOpenness(actor, sc, entry.main);
+        const speakNod = lipOpen > 0.05 ? Math.sin(frameCount * 0.22 + i) * (lipOpen * 1.4) : 0;
+        ctx.save();
+        ctx.translate(x+w/2, y+h); ctx.rotate((sway + speakNod) * Math.PI/180); ctx.translate(-(x+w/2), -(y+h));
+        ctx.drawImage(im, x, y, w, h);
+        if (lipOpen > 0.03) {
+          const mxRatio = Number.isFinite(Number(actor.mouthX)) ? Number(actor.mouthX) : 0.50;
+          const myRatio = Number.isFinite(Number(actor.mouthY)) ? Number(actor.mouthY) : 0.36;
+          const mScale = (Number(actor.mouthSize) > 0 ? Number(actor.mouthSize) : 1) * (w / 170);
+          drawRealisticMouth(ctx, x + w * mxRatio, y + h * myRatio, mScale, lipOpen);
+        }
+        if (window.ldrSelectedActorIndex === i) {
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.setLineDash([7,4]);
+          ctx.strokeRect(x-4,y-4,w+8,h+8); ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(15,23,42,.82)'; ctx.fillRect(Math.max(4,x),Math.max(42,y-25),Math.min(150,w),22);
+          ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign='left';
+          ctx.fillText(actor.name || (entry.main ? (sc.character || 'मुख्य किरदार') : `किरदार ${i+1}`), Math.max(9,x+5),Math.max(57,y-10));
+        }
+        ctx.restore();
+      });
+      ctx.filter = 'none';
+      if (window.ldrLogoImage && window.ldrLogoImage.complete) {
+        const lw = 76, lh = lw * window.ldrLogoImage.height / window.ldrLogoImage.width;
+        ctx.save(); ctx.globalAlpha = 0.9; ctx.drawImage(window.ldrLogoImage, canvas.width-lw-12, 12, lw, lh); ctx.restore();
+      }
+
+      // सीन में लगाए गए हथियार/सामान (मैनुअल पोजिशनिंग)
+      (sc.props || []).forEach((prop, propIndex) => {
+        ctx.save();
+        const px = Number(prop.x ?? 0.72) * canvas.width;
+        const py = Number(prop.y ?? 0.58) * canvas.height;
+        const size = Number(prop.size) || 1;
+        ctx.translate(px, py);
+        ctx.rotate((Number(prop.rotation) || 0) * Math.PI / 180);
+        if (prop.imageData) {
+          if (!prop.imageObj && prop.imageData) {
+            prop.imageObj = new Image();
+            prop.imageObj.src = prop.imageData;
+          }
+          if (prop.imageObj && prop.imageObj.complete && prop.imageObj.naturalWidth) {
+            const w = 72 * size, h = w * (prop.imageObj.height / prop.imageObj.width);
+            ctx.drawImage(prop.imageObj, -w/2, -h/2, w, h);
+          }
+        } else {
+          ctx.font = `${Math.round(48 * size)}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0,0,0,.7)';
+          ctx.shadowBlur = 5;
+          ctx.fillText(prop.emoji || '✨', 0, 0);
+        }
+        if (window.selectedPropIndex === propIndex) {
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 34 * size, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // ऊपरी बाएँ कोने में सीन का शीर्षक बैज
+      const title = (sc.title || '').trim();
+      if (title) {
+        ctx.font = 'bold 14px "Segoe UI", sans-serif';
+        const titleBoxW = Math.min(canvas.width - 28, ctx.measureText(title).width + 24);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+        ctx.fillRect(14, 14, titleBoxW, 32);
+        ctx.fillStyle = '#fbbf24';
+        ctx.textAlign = 'left';
+        ctx.fillText(title, 24, 35);
+      }
+
+      // किरदार का नाम + डायलॉग बॉक्स (डायनामिक आकार और कस्टम रंग के साथ)
+      const dialogue = (sc.dialogue || '').trim();
+      const character = (sc.character || '').trim();
+      const dSize = Number(sc.dialogueFontSize) || 18;
+      const dColor = sc.dialogueColor || '#ffffff';
+      const cSize = Number(sc.charFontSize) || 15;
+      const cColor = sc.charColor || '#f59e0b';
+
+      if (dialogue || character) {
+        ctx.font = `600 ${dSize}px "Segoe UI", sans-serif`;
+        const lines = dialogue ? getWrappedLines(dialogue, canvas.width - 84) : [];
+        const lineHeight = Math.round(dSize * 1.32);
+        const boxHeight = dialogue ? Math.max(54, lines.length * lineHeight + 24) : 0;
+        const badgeHeight = cSize + 14;
+
+        let boxY = canvas.height - (boxHeight || 20) - 16;
+        if (sc.textPos === 'top') {
+          boxY = 56 + (character ? badgeHeight : 0);
+        } else if (sc.textPos === 'center') {
+          boxY = canvas.height / 2 - (boxHeight || 30) / 2;
+        }
+
+        // किरदार नेमप्लेट बैज
+        if (character) {
+          ctx.font = `bold ${cSize}px "Segoe UI", sans-serif`;
+          const badgeText = `🎭 ${character}`;
+          const badgeW = Math.min(canvas.width - 52, ctx.measureText(badgeText).width + 26);
+          const badgeX = 24;
+          const badgeY = dialogue ? boxY - badgeHeight : boxY - 12;
+
+          ctx.fillStyle = cColor;
+          ctx.fillRect(badgeX, badgeY, badgeW, badgeHeight);
+
+          ctx.fillStyle = getContrastTextColor(cColor);
+          ctx.textAlign = 'left';
+          ctx.fillText(badgeText, badgeX + 12, badgeY + badgeHeight - 9);
+        }
+
+        // मुख्य डायलॉग बॉक्स और टेक्स्ट
+        if (dialogue) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.80)';
+          ctx.fillRect(24, boxY, canvas.width - 48, boxHeight);
+
+          // बाईं ओर किरदार रंग की हाइलाइट पट्टी
+          ctx.fillStyle = cColor;
+          ctx.fillRect(24, boxY, 5, boxHeight);
+
+          ctx.fillStyle = dColor;
+          ctx.font = `600 ${dSize}px "Segoe UI", sans-serif`;
+          ctx.textAlign = 'center';
+          lines.forEach((l, index) => {
+            ctx.fillText(l, canvas.width / 2, boxY + 12 + dSize + index * lineHeight);
+          });
+        }
+      }
+
+      ctx.restore();
+      requestAnimationFrame(renderFrame);
+    }
+
+    // Web Audio API से बैकग्राउंड म्यूज़िक + सीन वॉइसओवर को GainNode वॉल्यूम कंट्रोल के साथ मिक्स करना
+    function ensureMixedAudioStream() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audioDest = audioCtx.createMediaStreamDestination();
+
+        bgGainNode = audioCtx.createGain();
+        bgGainNode.gain.value = parseInt(bgVolumeRange.value, 10) / 100;
+        bgSourceNode = audioCtx.createMediaElementSource(bgAudioPlayer);
+        bgSourceNode.connect(bgGainNode);
+        bgGainNode.connect(audioDest);
+        bgGainNode.connect(audioCtx.destination);
+
+        voiceGainNode = audioCtx.createGain();
+        voiceGainNode.gain.value = parseInt(voiceVolumeRange.value, 10) / 100;
+        voiceAnalyserNode = audioCtx.createAnalyser();
+        voiceAnalyserNode.fftSize = 128;
+        voiceFreqData = new Uint8Array(voiceAnalyserNode.frequencyBinCount);
+        voiceSourceNode = audioCtx.createMediaElementSource(activeVoicePlayer);
+        voiceSourceNode.connect(voiceAnalyserNode);
+        voiceAnalyserNode.connect(voiceGainNode);
+        voiceGainNode.connect(audioDest);
+        voiceGainNode.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioDest.stream;
+    }
+
+    // वीडियो + ऑडियो रिकॉर्डिंग बंद करना
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      recordBtn.textContent = '⏺️ वीडियो रिकॉर्ड करें';
+      recordBtn.classList.remove('btn-danger');
+      recordBtn.classList.add('btn-success');
+    }
+
+    // वीडियो + ऑडियो रिकॉर्डिंग शुरू करना
+    recordBtn.addEventListener('click', () => {
+      if (!isRecording) {
+        if (!canvas.captureStream) {
+          statusMsg.textContent = 'आपका ब्राउज़र वीडियो रिकॉर्डिंग का समर्थन नहीं करता।';
+          return;
+        }
+
+        try {
+          recordedChunks = [];
+          const canvasStream = canvas.captureStream(30);
+          const tracks = [...canvasStream.getVideoTracks()];
+
+          const hasAnyAudio = Boolean(bgAudioPlayer.src) || scenes.some((s) => Boolean(s.voiceUrl));
+          if (hasAnyAudio) {
+            const mixedAudioStream = ensureMixedAudioStream();
+            tracks.push(...mixedAudioStream.getAudioTracks());
+          }
+
+          const combinedStream = new MediaStream(tracks);
+          const mimeType = ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(type => MediaRecorder.isTypeSupported(type));
+          mediaRecorder = new MediaRecorder(combinedStream, mimeType ? { mimeType } : undefined);
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) {
+              recordedChunks.push(e.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadBox.style.display = 'block';
+            statusMsg.textContent = 'पूरा ड्रामा वीडियो तैयार है! नीचे "वीडियो डाउनलोड करें (.webm)" बटन दबाएं।';
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          recordBtn.textContent = '⏹️ रिकॉर्डिंग रोकें';
+          recordBtn.classList.remove('btn-success');
+          recordBtn.classList.add('btn-danger');
+          downloadBox.style.display = 'none';
+
+          if (bgAudioPlayer.src) bgAudioPlayer.currentTime = 0;
+          startSequence(0);
+          statusMsg.textContent = 'किरदार, कस्टम फ़ॉन्ट, वॉइसओवर और इफ़ेक्ट्स के साथ वीडियो रिकॉर्ड हो रहा है...';
+        } catch (err) {
+          console.error('Recording error:', err);
+          statusMsg.textContent = 'रिकॉर्डिंग शुरू करने में समस्या आई। कृपया किसी अन्य ब्राउज़र में प्रयास करें।';
+        }
+      } else {
+        isSequencePlaying = false;
+        clearTimeout(sequenceTimer);
+        activeVoicePlayer.pause();
+        if (!bgAudioPlayer.paused) bgAudioPlayer.pause();
+        stopRecording();
+      }
+    });
+
+
+    // मल्टी-किरदार TTS और AI Lip-Sync API
+    const multiDialogueLines = document.getElementById('multiDialogueLines');
+    const multiVoiceGender = document.getElementById('multiVoiceGender');
+    const multiVoiceRate = document.getElementById('multiVoiceRate');
+    const multiVoiceStatus = document.getElementById('multiVoiceStatus');
+    const aiLipSyncStatus = document.getElementById('aiLipSyncStatus');
+    let multiSpeechQueue = [];
+    let multiSpeechIndex = 0;
+
+    function parseCharacterLines() {
+      return multiDialogueLines.value.split(/\r?\n/).map(line => {
+        const cut = line.indexOf('|');
+        if (cut < 0) return null;
+        return { name: line.slice(0, cut).trim(), text: line.slice(cut + 1).trim() };
+      }).filter(item => item && item.name && item.text);
+    }
+
+    function chooseHindiVoice(preference) {
+      const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      const hindi = voices.filter(v => /^hi(-|$)/i.test(v.lang));
+      if (!hindi.length) return null;
+      if (preference === 'any') return hindi[0];
+      const hints = preference === 'female' ? /female|woman|zira|heera|kalpana|swara/i : /male|man|david|ravi|hemant/i;
+      return hindi.find(v => hints.test(v.name)) || hindi[0];
+    }
+
+    function speakNextCharacter() {
+      if (multiSpeechIndex >= multiSpeechQueue.length) {
+        multiVoiceStatus.textContent = '✅ सभी किरदारों के डायलॉग पूरे हो गए।';
+        return;
+      }
+      const item = multiSpeechQueue[multiSpeechIndex++];
+      const utterance = new SpeechSynthesisUtterance(item.text);
+      utterance.lang = 'hi-IN';
+      utterance.rate = Number(multiVoiceRate.value) || 0.9;
+      const voice = chooseHindiVoice(multiVoiceGender.value);
+      if (voice) utterance.voice = voice;
+      window.ldrTtsSpeaking = true;
+      window.ldrTtsSpeakerName = item.name;
+      multiVoiceStatus.textContent = `🗣️ ${item.name} बोल रहा/रही है (${multiSpeechIndex}/${multiSpeechQueue.length})`;
+      utterance.onend = () => {
+        window.ldrTtsSpeaking = false;
+        window.ldrTtsSpeakerName = '';
+        setTimeout(speakNextCharacter, 250);
+      };
+      utterance.onerror = e => {
+        window.ldrTtsSpeaking = false;
+        window.ldrTtsSpeakerName = '';
+        multiVoiceStatus.textContent = `आवाज़ में समस्या: ${e.error || 'कृपया दोबारा प्रयास करें'}`;
+      };
+      speechSynthesis.speak(utterance);
+    }
+
+    document.getElementById('speakAllCharactersBtn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        multiVoiceStatus.textContent = 'इस ब्राउज़र में टेक्स्ट-टू-स्पीच उपलब्ध नहीं है।';
+        return;
+      }
+      multiSpeechQueue = parseCharacterLines();
+      if (!multiSpeechQueue.length) {
+        multiVoiceStatus.textContent = 'हर लाइन में नाम | डायलॉग लिखें।';
+        return;
+      }
+      speechSynthesis.cancel();
+      multiSpeechIndex = 0;
+      speakNextCharacter();
+    });
+    document.getElementById('stopAllCharactersBtn').addEventListener('click', () => {
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      window.ldrTtsSpeaking = false;
+      window.ldrTtsSpeakerName = '';
+      multiSpeechIndex = multiSpeechQueue.length;
+      multiVoiceStatus.textContent = 'आवाज़ रोक दी गई।';
+    });
+    document.getElementById('previewCharacterListBtn').addEventListener('click', () => {
+      const list = parseCharacterLines();
+      multiVoiceStatus.textContent = list.length ? `✅ ${list.length} किरदारों के डायलॉग तैयार हैं: ${list.map(x => x.name).join(', ')}` : 'डायलॉग सही फ़ॉर्मेट में लिखें: नाम | डायलॉग';
+    });
+
+    document.getElementById('generateAiLipSyncBtn').addEventListener('click', async () => {
+      const cfg = saveServerConfigToStorage();
+      const customEndpoint = document.getElementById('lipSyncEndpoint').value.trim();
+      const endpoint = customEndpoint || `${cfg.baseUrl}${SERVER_CONFIG.lipSyncEndpoint}`;
+      const character = document.getElementById('lipSyncCharacter').value.trim();
+      const dialogue = document.getElementById('lipSyncDialogue').value.trim();
+      const scene = scenes[activeIndex];
+      if (!endpoint || !/^https:\/\//i.test(endpoint) || endpoint.includes('your-server.example')) {
+        aiLipSyncStatus.textContent = 'पहले मान्य HTTPS सर्वर URL या AI Lip-Sync API URL डालें।'; return;
+      }
+      if (!scene || (!scene.imageData && !(scene.multiImages || []).length)) {
+        aiLipSyncStatus.textContent = 'पहले इस सीन में किरदारों वाली फोटो अपलोड करें।'; return;
+      }
+      if (!character || !dialogue) {
+        aiLipSyncStatus.textContent = 'किरदार का नाम और डायलॉग दोनों लिखें।'; return;
+      }
+      const btn = document.getElementById('generateAiLipSyncBtn');
+      const link = document.getElementById('aiLipSyncDownload');
+      btn.disabled = true; link.style.display = 'none';
+      aiLipSyncStatus.textContent = '⏳ AI सर्वर से वीडियो बनाया जा रहा है, कृपया प्रतीक्षा करें...';
+      try {
+        const response = await postToServer(endpoint, {
+          projectId: cfg.projectId,
+          image: scene.imageData || ((scene.multiImages || [])[0] || {}).dataUrl || null,
+          images: (scene.multiImages || []).map(item => ({ name: item.name, image: item.dataUrl })),
+          character,
+          dialogue,
+          voice: document.getElementById('lipSyncVoice').value,
+          format: document.getElementById('lipSyncFormat').value,
+          response_format: 'video/webm'
+        });
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        if (!type.includes('video') && !type.includes('octet-stream')) {
+          throw new Error('API ने वीडियो फ़ाइल नहीं लौटाई। सर्वर को video/webm या video/mp4 लौटाना होगा।');
+        }
+        const blob = await response.blob();
+        if (link.dataset.blobUrl) URL.revokeObjectURL(link.dataset.blobUrl);
+        const url = URL.createObjectURL(blob);
+        link.dataset.blobUrl = url;
+        link.href = url;
+        link.download = type.includes('mp4') ? 'ldr-ai-lipsync.mp4' : 'ldr-ai-lipsync.webm';
+        link.style.display = 'inline-flex';
+        aiLipSyncStatus.textContent = '✅ AI Lip-Sync वीडियो तैयार है। डाउनलोड बटन दबाएँ।';
+      } catch (err) {
+        aiLipSyncStatus.textContent = `❌ AI Lip-Sync नहीं बन पाया: ${err.message}`;
+      } finally { btn.disabled = false; }
+    });
+
+
+    // प्रारंभिक लोड और रेंडर
+    if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+    // ===== ड्रामा सामान लाइब्रेरी =====
+    const PROP_ITEMS = [
+      {id:'sword',name:'तलवार',emoji:'⚔️',cat:'war',anchor:'handR'},
+      {id:'bow',name:'धनुष',emoji:'🏹',cat:'war',anchor:'handL'},
+      {id:'spear',name:'भाला',emoji:'🔱',cat:'war',anchor:'handR'},
+      {id:'mace',name:'गदा',emoji:'🪓',cat:'war',anchor:'handR'},
+      {id:'arrow',name:'तीर',emoji:'➶',cat:'war',anchor:'handR'},
+      {id:'shield',name:'ढाल',emoji:'🛡️',cat:'armor',anchor:'handL'},
+      {id:'helmet',name:'हेलमेट',emoji:'⛑️',cat:'armor',anchor:'head'},
+      {id:'armor',name:'कवच',emoji:'🥋',cat:'armor',anchor:'center'},
+      {id:'crown',name:'मुकुट',emoji:'👑',cat:'royal',anchor:'head'},
+      {id:'scepter',name:'राजदंड',emoji:'⚜️',cat:'royal',anchor:'handR'},
+      {id:'throne',name:'सिंहासन',emoji:'🪑',cat:'royal',anchor:'center'},
+      {id:'royal-necklace',name:'राजसी हार',emoji:'📿',cat:'royal',anchor:'center'},
+      {id:'flower',name:'फूल',emoji:'🌹',cat:'romance',anchor:'handR'},
+      {id:'bouquet',name:'फूलों का गुलदस्ता',emoji:'💐',cat:'romance',anchor:'handR'},
+      {id:'ring',name:'अंगूठी',emoji:'💍',cat:'romance',anchor:'handR'},
+      {id:'heart',name:'दिल',emoji:'❤️',cat:'romance',anchor:'face'},
+      {id:'letter',name:'प्रेम पत्र',emoji:'💌',cat:'romance',anchor:'handR'},
+      {id:'magicwand',name:'जादुई छड़ी',emoji:'🪄',cat:'magic',anchor:'handR'},
+      {id:'sparkle',name:'जादुई चमक',emoji:'✨',cat:'magic',anchor:'face'},
+      {id:'potion',name:'जादुई शीशी',emoji:'🧪',cat:'magic',anchor:'handR'},
+      {id:'torch',name:'मशाल',emoji:'🔥',cat:'daily',anchor:'handR'},
+      {id:'lamp',name:'दीपक',emoji:'🪔',cat:'daily',anchor:'handR'},
+      {id:'scroll',name:'राजकीय फरमान',emoji:'📜',cat:'daily',anchor:'handR'},
+      {id:'horse',name:'घोड़ा प्रतीक',emoji:'🐎',cat:'daily',anchor:'center'},
+      {id:'flag',name:'राज्य का झंडा',emoji:'🚩',cat:'royal',anchor:'handL'}
+    ];
+    let selectedPropItem = PROP_ITEMS[0];
+    window.selectedPropIndex = -1;
+    let draggingProp = false;
+    const propCategory = document.getElementById('propCategory');
+    const propSearch = document.getElementById('propSearch');
+    const propChoices = document.getElementById('propChoices');
+    const propAnchor = document.getElementById('propAnchor');
+    const propScale = document.getElementById('propScale');
+    const propScaleValue = document.getElementById('propScaleValue');
+    const propRotation = document.getElementById('propRotation');
+    const propRotationValue = document.getElementById('propRotationValue');
+    const propCustomImage = document.getElementById('propCustomImage');
+    const propStatus = document.getElementById('propStatus');
+
+    function renderPropChoices() {
+      const cat = propCategory.value;
+      const q = propSearch.value.trim().toLowerCase();
+      const list = PROP_ITEMS.filter(item => (cat === 'all' || item.cat === cat) && (!q || item.name.toLowerCase().includes(q)));
+      propChoices.innerHTML = '';
+      list.forEach(item => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'effect-card' + (selectedPropItem.id === item.id ? ' selected' : '');
+        b.textContent = `${item.emoji} ${item.name}`;
+        b.addEventListener('click', () => {
+          selectedPropItem = item;
+          propAnchor.value = item.anchor;
+          renderPropChoices();
+          propStatus.textContent = `${item.name} चुना गया। अब “सीन में लगाएँ” दबाएँ।`;
+        });
+        propChoices.appendChild(b);
+      });
+      if (!list.length) propChoices.textContent = 'इस खोज में सामान नहीं मिला।';
+    }
+    function anchorPosition(anchor) {
+      const positions = {
+        handR:[0.72,0.60], handL:[0.28,0.60], face:[0.50,0.34],
+        head:[0.50,0.18], center:[0.50,0.58], custom:[0.50,0.50]
+      };
+      return positions[anchor] || positions.custom;
+    }
+    document.getElementById('addPropBtn').addEventListener('click', () => {
+      const sc = scenes[activeIndex];
+      if (!sc) return;
+      const [x,y] = anchorPosition(propAnchor.value);
+      sc.props = sc.props || [];
+      sc.props.push({
+        id: selectedPropItem.id || 'custom',
+        name: selectedPropItem.name || 'अपना सामान',
+        emoji: selectedPropItem.emoji || '✨',
+        imageData: selectedPropItem.imageData || null,
+        x, y, size:Number(propScale.value)/100,
+        rotation:Number(propRotation.value)
+      });
+      window.selectedPropIndex = sc.props.length - 1;
+      saveScenesToStorage();
+      propStatus.textContent = `${selectedPropItem.name || 'अपना सामान'} सीन में लग गया। प्रीव्यू में इसे खींचकर सही जगह रखें।`;
+    });
+    document.getElementById('removePropBtn').addEventListener('click', () => {
+      const sc = scenes[activeIndex];
+      if (!sc || window.selectedPropIndex < 0 || !sc.props?.[window.selectedPropIndex]) {
+        propStatus.textContent = 'हटाने के लिए पहले प्रीव्यू में सामान चुनें।'; return;
+      }
+      sc.props.splice(window.selectedPropIndex,1);
+      window.selectedPropIndex = -1;
+      saveScenesToStorage();
+      propStatus.textContent = 'चुना हुआ सामान हटा दिया गया।';
+    });
+    document.getElementById('clearPropsBtn').addEventListener('click', () => {
+      if (!scenes[activeIndex]) return;
+      scenes[activeIndex].props = [];
+      window.selectedPropIndex = -1;
+      saveScenesToStorage();
+      propStatus.textContent = 'इस सीन का सारा सामान हटा दिया गया।';
+    });
+    propCategory.addEventListener('change', renderPropChoices);
+    propSearch.addEventListener('input', renderPropChoices);
+    propScale.addEventListener('input', () => {
+      propScaleValue.textContent = propScale.value + '%';
+      const p = scenes[activeIndex]?.props?.[window.selectedPropIndex];
+      if (p) { p.size = Number(propScale.value)/100; saveScenesToStorage(); }
+    });
+    propRotation.addEventListener('input', () => {
+      propRotationValue.textContent = propRotation.value + '°';
+      const p = scenes[activeIndex]?.props?.[window.selectedPropIndex];
+      if (p) { p.rotation = Number(propRotation.value); saveScenesToStorage(); }
+    });
+    propCustomImage.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      // PNG की पारदर्शिता बचाने के लिए इसे JPEG में कम्प्रेस न करें।
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          selectedPropItem = {
+            id:'custom-'+Date.now(),
+            name:file.name.replace(/\.[^.]+$/,''),
+            emoji:'🖼️', cat:'daily', anchor:propAnchor.value,
+            imageData:reader.result
+          };
+          propStatus.textContent = `अपना सामान लोड हुआ: ${file.name}. अब “सीन में लगाएँ” दबाएँ।`;
+        };
+        img.onerror = () => { propStatus.textContent = 'यह तस्वीर खुल नहीं सकी। दूसरी PNG/JPG चुनें।'; };
+        img.src = reader.result;
+      };
+      reader.onerror = () => { propStatus.textContent = 'फ़ाइल पढ़ी नहीं जा सकी।'; };
+      reader.readAsDataURL(file);
+    });
+
+    // प्रीव्यू पर सामान को उंगली/माउस से खींचकर रखें
+    function canvasPoint(e) {
+      const r = canvas.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*canvas.width/r.width, y:(e.clientY-r.top)*canvas.height/r.height};
+    }
+    canvas.addEventListener('pointerdown', e => {
+      const sc = scenes[activeIndex];
+      if (!sc?.props?.length) return;
+      const pt = canvasPoint(e);
+      let best = -1, bestDist = 1e9;
+      sc.props.forEach((p,i) => {
+        const dx=pt.x-(p.x??.5)*canvas.width, dy=pt.y-(p.y??.5)*canvas.height;
+        const d=Math.hypot(dx,dy);
+        if(d<Math.max(45,38*(p.size||1)) && d<bestDist){best=i;bestDist=d;}
+      });
+      if(best>=0){window.selectedPropIndex=best;draggingProp=true;canvas.setPointerCapture(e.pointerId);}
+    });
+    canvas.addEventListener('pointermove', e => {
+      if(!draggingProp) return;
+      const p=scenes[activeIndex]?.props?.[window.selectedPropIndex];
+      if(!p) return;
+      const pt=canvasPoint(e); p.x=Math.max(0,Math.min(1,pt.x/canvas.width)); p.y=Math.max(0,Math.min(1,pt.y/canvas.height));
+    });
+    canvas.addEventListener('pointerup', () => {
+      if(draggingProp){draggingProp=false;saveScenesToStorage();propStatus.textContent='सामान की जगह सेव हो गई।';}
+    });
+    canvas.addEventListener('pointercancel', () => {draggingProp=false;});
+    renderPropChoices();
+
+    // फिल्म डायरेक्टर कंट्रोल: टच-सेलेक्ट, ड्रैग, एक्शन, TTS, कैमरा और लोगो।
+    window.ldrSelectedActorIndex = -1;
+    window.ldrCameraZoom = 1;
+    window.ldrCameraOffsetX = 0;
+    window.ldrCameraOffsetY = 0;
+    window.ldrLogoImage = null;
+    let ldrActorDrag = false;
+    let ldrActorDragOffset = 0;
+    const actorSelect = document.getElementById('actorSelect');
+    const actorLabel = document.getElementById('actorLabel');
+    const actorDialogue = document.getElementById('actorDialogue');
+    const actorScale = document.getElementById('actorScale');
+    const actorX = document.getElementById('actorX');
+    const directorStatus = document.getElementById('directorStatus');
+    function currentActors() {
+      const sc = scenes[activeIndex]; if (!sc) return [];
+      const list=[];
+      if (sc.imageObj && sc.imageObj.complete) list.push({actor:sc, main:true, name:sc.character || 'मुख्य किरदार'});
+      (sc.multiImages||[]).forEach((a,i)=>{ if(a.imageObj && a.imageObj.complete) list.push({actor:a,main:false,name:a.name || `किरदार ${i+2}`}); });
+      return list;
+    }
+    function refreshActorSelect() {
+      const list=currentActors(); const old=window.ldrSelectedActorIndex;
+      actorSelect.innerHTML='<option value="-1">किरदार चुनें</option>';
+      list.forEach((a,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${i+1}. ${a.name}`;actorSelect.appendChild(o);});
+      if(old>=0 && old<list.length){actorSelect.value=String(old);loadActorControls();}
+      else if(list.length){window.ldrSelectedActorIndex=0;actorSelect.value='0';loadActorControls();}
+    }
+    function selectedActor() { return currentActors()[window.ldrSelectedActorIndex] || null; }
+    function loadActorControls() {
+      const item=selectedActor(); if(!item)return;
+      actorLabel.value=item.actor.name || (item.main ? item.actor.character : item.name) || '';
+      actorDialogue.value=item.actor.dialogue || (item.main ? item.actor.dialogue : '') || '';
+      actorScale.value=Math.round((Number(item.actor.scale)||1)*100);
+      actorX.value=Math.round((Number(item.actor.x)||0.5)*100);
+      const my = Math.round((Number(item.actor.mouthY) || 0.36) * 100);
+      const mx = Math.round((Number(item.actor.mouthX) || 0.50) * 100);
+      const ms = Math.round((Number(item.actor.mouthSize) || 1) * 100);
+      document.getElementById('lipMouthY').value = my;
+      document.getElementById('lipMouthYVal').textContent = my + '%';
+      document.getElementById('lipMouthX').value = mx;
+      document.getElementById('lipMouthXVal').textContent = mx + '%';
+      document.getElementById('lipMouthSize').value = ms;
+      document.getElementById('lipMouthSizeVal').textContent = ms + '%';
+    }
+
+    document.getElementById('lipSyncEnableChk').addEventListener('change', (e) => {
+      window.ldrLipSyncEnabled = e.target.checked;
+      directorStatus.textContent = e.target.checked ? 'लाइव लिप-सिंक चालू है।' : 'लाइव लिप-सिंक बंद किया गया।';
+    });
+    document.getElementById('lipMouthY').addEventListener('input', (e) => {
+      document.getElementById('lipMouthYVal').textContent = e.target.value + '%';
+      const a = selectedActor(); if (!a) return;
+      a.actor.mouthY = Number(e.target.value) / 100;
+      window.ldrLipTestUntil = performance.now() + 1500;
+      saveScenesToStorage();
+    });
+    document.getElementById('lipMouthX').addEventListener('input', (e) => {
+      document.getElementById('lipMouthXVal').textContent = e.target.value + '%';
+      const a = selectedActor(); if (!a) return;
+      a.actor.mouthX = Number(e.target.value) / 100;
+      window.ldrLipTestUntil = performance.now() + 1500;
+      saveScenesToStorage();
+    });
+    document.getElementById('lipMouthSize').addEventListener('input', (e) => {
+      document.getElementById('lipMouthSizeVal').textContent = e.target.value + '%';
+      const a = selectedActor(); if (!a) return;
+      a.actor.mouthSize = Number(e.target.value) / 100;
+      window.ldrLipTestUntil = performance.now() + 1500;
+      saveScenesToStorage();
+    });
+    document.getElementById('testLipSyncBtn').addEventListener('click', () => {
+      window.ldrLipTestUntil = performance.now() + 3000;
+      directorStatus.textContent = '3 सेकंड के लिए लिप-सिंक टेस्ट चल रहा है। स्लाइडर से मुँह की जगह मिलाएँ।';
+    });
+    function selectActor(i) {
+      const list=currentActors(); if(i<0 || i>=list.length)return;
+      window.ldrSelectedActorIndex=i; actorSelect.value=String(i); loadActorControls();
+      directorStatus.textContent=`${list[i].name} चुना गया। अब उसे खिसकाएँ या एक्शन दें।`;
+    }
+    actorSelect.addEventListener('change',()=>selectActor(Number(actorSelect.value)));
+    actorLabel.addEventListener('input',()=>{const a=selectedActor();if(!a)return;a.actor.name=actorLabel.value;if(a.main)a.actor.character=actorLabel.value;refreshActorSelect();saveScenesToStorage();});
+    actorDialogue.addEventListener('input',()=>{const a=selectedActor();if(!a)return;a.actor.dialogue=actorDialogue.value;saveScenesToStorage();});
+    actorScale.addEventListener('input',()=>{const a=selectedActor();if(!a)return;a.actor.scale=Number(actorScale.value)/100;saveScenesToStorage();});
+    actorX.addEventListener('input',()=>{const a=selectedActor();if(!a)return;a.actor.x=Number(actorX.value)/100;saveScenesToStorage();});
+    document.querySelectorAll('.actor-action').forEach(btn=>btn.addEventListener('click',()=>{
+      const a=selectedActor();if(!a){directorStatus.textContent='पहले प्रीव्यू में कोई किरदार चुनें।';return;}
+      a.actor.action=btn.dataset.action;saveScenesToStorage();
+      const labels={stand:'खड़ा',sit:'बैठा',walk:'चलता हुआ',eat:'खाना खाता हुआ',talk:'बात करता हुआ',look:'सामने देखता हुआ'};
+      directorStatus.textContent=`${a.name} के लिए “${labels[btn.dataset.action]}” एक्शन लगाया गया।`;
+    }));
+    document.getElementById('actorSpeakBtn').addEventListener('click',()=>{
+      const a=selectedActor();const text=(actorDialogue.value||'').trim();
+      if(!a||!text){directorStatus.textContent='किरदार चुनें और उसका संवाद लिखें।';return;}
+      if(!('speechSynthesis' in window)){directorStatus.textContent='इस ब्राउज़र में बोलकर सुनाने की सुविधा उपलब्ध नहीं है।';return;}
+      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=0.92;
+      const voices=speechSynthesis.getVoices();const hv=voices.find(v=>/^hi(-|_)?IN$/i.test(v.lang))||voices.find(v=>v.lang.toLowerCase().startsWith('hi'));if(hv)u.voice=hv;
+      window.ldrTtsSpeaking = true;
+      window.ldrTtsSpeakerName = actorLabel.value || a.name;
+      u.onend = () => { window.ldrTtsSpeaking = false; window.ldrTtsSpeakerName = ''; };
+      u.onerror = () => { window.ldrTtsSpeaking = false; window.ldrTtsSpeakerName = ''; };
+      speechSynthesis.speak(u);a.actor.action='talk';directorStatus.textContent=`${actorLabel.value || a.name} का संवाद चल रहा है। ध्यान दें: मोबाइल ब्राउज़र की TTS आवाज़ रिकॉर्डिंग में शामिल होना हर डिवाइस पर समर्थित नहीं है; रिकॉर्डिंग के लिए ऑडियो फ़ाइल/API आवाज़ जोड़ें।`;
+    });
+    document.getElementById('actorStopSpeakBtn').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();directorStatus.textContent='आवाज़ रोक दी गई।';});
+    function focusCamera() {
+      const a=selectedActor();if(!a){directorStatus.textContent='पहले किरदार चुनें।';return;}
+      const x=Number(a.actor.x??0.5);window.ldrCameraZoom=1.65;window.ldrCameraOffsetX=(0.5-x)*canvas.width*1.65;window.ldrCameraOffsetY=0;
+      directorStatus.textContent=`कैमरा ${a.name} के पास ज़ूम हो गया।`;
+    }
+    document.getElementById('camZoomIn').addEventListener('click',()=>{window.ldrCameraZoom=Math.min(2.5,window.ldrCameraZoom+0.15);});
+    document.getElementById('camZoomOut').addEventListener('click',()=>{window.ldrCameraZoom=Math.max(0.65,window.ldrCameraZoom-0.15);});
+    document.getElementById('camFocus').addEventListener('click',focusCamera);
+    document.getElementById('camAll').addEventListener('click',()=>{window.ldrCameraZoom=1;window.ldrCameraOffsetX=0;window.ldrCameraOffsetY=0;directorStatus.textContent='कैमरा सभी किरदारों पर सेट है।';});
+    document.getElementById('camReset').addEventListener('click',()=>{window.ldrCameraZoom=1;window.ldrCameraOffsetX=0;window.ldrCameraOffsetY=0;});
+    document.getElementById('camNext').addEventListener('click',()=>{const n=currentActors().length;if(!n)return;selectActor((window.ldrSelectedActorIndex+1)%n);focusCamera();});
+    document.getElementById('logoInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem('ldr_film_logo',reader.result);}catch(err){} const im=new Image();im.onload=()=>{window.ldrLogoImage=im;directorStatus.textContent='LDR लोगो प्रीव्यू और रिकॉर्डिंग में दिखाई देगा।';};im.src=reader.result;};reader.readAsDataURL(f);});
+    function actorCanvasPoint(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+    canvas.addEventListener('pointerdown',e=>{
+      if(draggingProp)return;const pt=actorCanvasPoint(e);const list=currentActors();if(!list.length)return;
+      let best=-1,distBest=Infinity;
+      list.forEach((entry,i)=>{const im=entry.actor.imageObj || (entry.main?entry.actor.imageObj:null);if(!im)return;
+        const n=list.length,dx=Number(entry.actor.x??(n<=1?.5:.12+i*.76/Math.max(1,n-1)))*canvas.width-pt.x;
+        const dist=Math.abs(dx);if(dist<distBest && dist<Math.max(90,canvas.width/n*.75)){best=i;distBest=dist;}});
+      if(best>=0){selectActor(best);ldrActorDrag=true;canvas.setPointerCapture(e.pointerId);}
+    });
+    canvas.addEventListener('pointermove',e=>{if(!ldrActorDrag)return;const a=selectedActor();if(!a)return;const pt=actorCanvasPoint(e);a.actor.x=Math.max(.04,Math.min(.96,pt.x/canvas.width));actorX.value=Math.round(a.actor.x*100);saveScenesToStorage();});
+    canvas.addEventListener('pointerup',()=>{ldrActorDrag=false;});canvas.addEventListener('pointercancel',()=>{ldrActorDrag=false;});
+
+    try { const savedLogo=localStorage.getItem('ldr_film_logo'); if(savedLogo){const im=new Image();im.onload=()=>window.ldrLogoImage=im;im.src=savedLogo;} } catch(err) {}
+    document.getElementById('saveServerBtn').addEventListener('click', syncScenesToServer);
+    document.getElementById('loadServerBtn').addEventListener('click', () => loadScenesFromServer(false));
+    document.getElementById('serverBaseUrlInput').addEventListener('change', saveServerConfigToStorage);
+    document.getElementById('serverProjectIdInput').addEventListener('change', saveServerConfigToStorage);
+
+    loadServerConfigFromUI();
+    scenes = loadScenesFromStorage();
+    selectScene(0);
+    refreshActorSelect();
+    setBackgroundRemovalBusy(false);
+    renderFrame();
+  </script>
+</body>
+</html>
